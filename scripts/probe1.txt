@@ -1,0 +1,1 @@
+Filtering: Guests with a mismatch or restrictions are excluded

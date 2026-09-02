@@ -1,0 +1,62 @@
+const EN_A = {
+  pipe: {
+    badge: "Taste audiences",
+    lead: "Building audiences",
+    accent: "for precise communication",
+    intro: "Food2Mood analyses the menu and order history, builds a digital taste profile of guests and finds the most relevant audience for a particular offer.",
+    chain: ["Menu", "Markup", "Taste profile", "Matching", "Audience"],
+    items: [
+      { title: "Menu markup", text: "Dishes get gastronomic attributes: ingredients, tastes, textures, serving format and consumption scenario", tags: ["meat + rice", "dense texture", "bold flavour", "served hot"] },
+      { title: "Guest taste profile", text: "Order history turns into a digital profile: favourite ingredients, tastes and behaviour patterns", tags: ["likes salty", "likes spicy", "favourite: meat"] },
+      { title: "Audience search", text: "The system matches the offer profile against the customer base and finds the most relevant guests", tags: ["94% match", "ready segment"] },
+    ],
+  },
+  match: {
+    badge: "Taste audiences",
+    tab: "How it works",
+    lead: "Every message becomes",
+    accent: "a personal recommendation",
+    intro: "The system analyses the dish, compares it with guest taste profiles, excludes the irrelevant audience and generates messages with different accents.",
+    summary: "Targeted communication instead of mass mailings that exhaust the customer base",
+    examplesTitle: "Selection example at the audience search step",
+    take: "Include in the campaign",
+    skip: "Excluded",
+    matchWord: "Match",
+    steps: [
+      { title: "Choosing the offer", text: "The marketer picks a dish, a new item or a promotion" },
+      { title: "Dish data", text: "The system pulls the dish card from the tagged menu" },
+      { title: "Taste analysis", text: "It determines tastes, ingredients, cuisine and dish attributes" },
+      { title: "Audience search", text: "The system finds the guests the offer suits" },
+      { title: "Filtering", text: "Guests with a mismatch or restrictions are excluded" },
+      { title: "Ready segment", text: "The audience and taste segments are handed over for communication" },
+    ],
+    matches: [
+      { match: "94%", ok: true, traits: ["Likes prawns", "Often orders soups", "Asian cuisine"] },
+      { match: "75%", ok: true, traits: ["Likes spicy food", "Orders seafood", "Often picks first courses"] },
+      { match: "5%", ok: false, traits: ["Likes sweets", "Orders meat", "Excludes fish"] },
+    ],
+  },
+  effects: {
+    badge: "Taste audiences",
+    tab: "Effects for guest, marketing and business",
+    lead: "Precise communication",
+    accent: "for higher relevance",
+    intro: "Food2Mood picks the relevant audience, adapts the copy to guest tastes and helps bring guests back with offers that genuinely suit them.",
+    summary: "Food2Mood turns CRM into a personal channel of recommendations and repeat sales",
+    guest: { title: "For the guest", items: [
+      { title: "Relevance", text: "Guests receive messages about dishes that match their tastes" },
+      { title: "Less advertising noise", text: "The system leaves out guests the offer does not suit" },
+      { title: "Personal accent", text: "The same dish is described differently for different guests" },
+    ] },
+    marketing: { title: "For marketing", items: [
+      { title: "Faster campaign launch", text: "One idea turns into a ready campaign" },
+      { title: "Smart audience", text: "The system finds the audience by taste profile itself" },
+      { title: "Personal offers", text: "Messages land closer to guest needs and interests" },
+    ] },
+    business: { title: "For the business", items: [
+      { title: "More repeat orders", text: "Relevant messages bring guests back more often" },
+      { title: "Higher campaign conversion", text: "Messages match guest interest more precisely" },
+      { title: "The system learns", text: "Campaign reactions return to the profile and improve recommendations" },
+    ] },
+  },
+} as const;

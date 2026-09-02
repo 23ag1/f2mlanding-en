@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Запуск любой команды отвязанно от терминала: setsid + nohup + лог.
+# Использование: scripts/bg <имя-лога> <команда...>
+set -u
+name="$1"; shift
+log="/var/www/f2m-en/.${name}.log"
+: > "$log"
+setsid nohup "$@" >> "$log" 2>&1 < /dev/null &
+echo "$!" > "/var/www/f2m-en/.${name}.pid"
+echo "запущено detached: pid $(cat "/var/www/f2m-en/.${name}.pid"), лог $log"

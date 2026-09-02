@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Fonts ---- */
+  --font-sans: var(--font-rubik), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-comfortaa), var(--font-rubik), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* ---- Brand colors ---- */
+  --color-ink: #19191a;
+  --color-ink-secondary: #626c79;
+  --color-ink-muted: #667080;
+
+  --color-surface: #ffffff;
+  /* поверхность карточек: отделена от фона секции, чтобы тема переключалась */
+  --color-card: #ffffff;
+  --color-surface-secondary: #eef2f7;
+  --color-surface-muted: #f1f2f4;
+  --color-border-base: #dde3ea;
+  /* контур «тарелки» в ленте: на чёрном фоне общая рамка (белый 10%)
+     давала 1.15:1 — круги пропадали, оставались только приборы */
+  --color-plate-border: #dde3ea;
+
+  --color-accent-blue: #0187f6;
+  --color-accent-indigo: #1b1cd4;
+  /* цвет ссылок: на тёмном фоне индиго нечитаем, поэтому отдельный токен */
+  --color-link: #1b1cd4;
+  --color-cta: #1b1cd4;
+  --color-cta-hover: #1618b8;
+  /* Цвет текста НА кнопке. Без него тема переопределяла заливку, а надпись
+     оставалась жёстко белой — в ночной теме кнопка «Оставить заявку»
+     становилась белой на белом (контраст 1.00). */
+  --color-cta-ink: #ffffff;
+
+  --color-brand-orange: #f5330a;
+  --color-brand-orange-deep: #d8290b;
+  --color-brand-lime: #c7ff00;
+  /* Текст лаймового акцента. На светлом фоне сам лайм нечитаем, поэтому
+     берём тёмно-оливковый; в ночной теме он даёт 3.56:1 на карточке #151515,
+     поэтому там значение переопределяется на светлый лайм. */
+  --color-lime-ink: #5c7700;
+
+  --color-invert: #19191a;
+  --color-invert-bg: #000000;
+
+  /* pinkish hero accents */
+  --color-hero-pink: #ffe2dd;
+  --color-hero-pink-soft: #fec8bc;
+
+  /* dark section surfaces */
+  --color-night: #19191a;
+  --color-night-card: #232324;
+
+  /* ---- Radii ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- Breakpoint ---- */
+  --breakpoint-3xl: 1920px;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-x 60s linear infinite;
+}
+
+/* Переход между разделами делает сам клиентский роутер: документ не
+   перезагружается, поэтому белой вспышки нет. Анимацию появления на main
+   не вешаем — стартовая opacity:0 отодвигает first-contentful-paint и
+   ухудшает ощущение скорости при первой загрузке. */
+
+/* Карусель hero вращается только от действий пользователя, поэтому здесь
+   гасим лишь бесконечную ленту логотипов. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  /* Гасим и остальное движение: переходы карусели, аккордеона, наведений.
+     Не убираем полностью (0s ломает transitionend, на котором карусель
+     фиксирует состояние) — сводим к мгновенному, но существующему. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* На бизнес-разделе сверху висит панель навигации по модулям: без запаса
+   переход по якорю уводил начало секции под неё. */
+section[id],
+main[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Единое кольцо фокуса: браузерное теряется и на тёмном фоне, и на цветных
+   кнопках. Двойная обводка (тёмная + светлая) читается на любой подложке.
+   Радиус здесь НЕ задаём: `border-radius: inherit` берёт значение родителя
+   (у label он нулевой) и затирает собственный радиус поля — скруглённый
+   инпут при фокусе становился прямоугольным. Outline и так огибает
+   собственную форму элемента. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-indigo);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.75);
+}
+.theme-night :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: #9c9dff;
+  box-shadow: 0 0 0 4px rgb(0 0 0 / 0.75);
+}
+
+/* Ссылка для клавиатуры: позволяет перескочить навигацию к содержимому */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 50;
+  translate: -50% -120%;
+  border-radius: 0 0 12px 12px;
+  background: var(--color-accent-indigo);
+  padding: 12px 20px;
+  color: #fff;
+  font-size: 15px;
+  transition: translate 160ms ease-out;
+}
+.skip-link:focus-visible {
+  translate: -50% 0;
+}
+
+/* Переносы: заголовки балансируем по строкам, абзацам запрещаем оставлять
+   одинокое слово в последней строке. Аудит нашёл 16 таких висяков —
+   «Food2Mood?», «безопасности», «данных» уезжали на строку в одиночку. */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+
+/* На тёмных разделах белый фон документа проглядывал при перепрокрутке и
+   в момент перехода между страницами — красим сам документ под раздел. */
+body:has(.theme-night) {
+  background-color: #000;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Тёмный раздел («Для бизнеса» в макете идёт целиком по тёмному).
+   Переопределяем токены, а не красим каждую секцию руками: секции уже
+   используют bg-surface / bg-card / text-ink, поэтому меняется всё сразу. */
+.theme-night {
+  --color-surface: #000000;
+  --color-surface-secondary: #151515;
+  --color-surface-muted: #0c0c0d;
+  --color-card: #151515;
+  --color-ink: #fefefe;
+  --color-ink-secondary: #a8b1be;
+  --color-ink-muted: #79818d;
+  --color-border-base: rgba(255, 255, 255, 0.1);
+  --color-plate-border: rgba(255, 255, 255, 0.3);
+  --color-link: #9c9dff;
+  --color-lime-ink: #c7ff00;
+  --color-cta: #ffffff;
+  /* белая кнопка при наведении темнеет, а не перекрашивается в оранжевый:
+     раньше одна и та же кнопка вела себя в двух темах принципиально
+     по-разному */
+  --color-cta-hover: #e4e4e4;
+  --color-cta-ink: #19191a;
+}
+
+/* Section shell: centered 1920 content with fluid gutters.
+   Поля в процентах (96/1920 = 5%), чтобы совпадать с hero: он отрисован как
+   холст 1920px и масштабируется под ширину экрана. Так поля секций и hero
+   держат одну вертикаль на любой ширине, а не только ровно на 1920. */
+/* Узкая сетка секции «Подпишитесь на каналы»: в макете её поля — 200 при
+   ширине 1920, то есть 10.42%, а не фиксированные пиксели. Абсолютные 200px
+   съедали на 1280 почти треть экрана. */
+@utility container-narrow {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1920px;
+  padding-inline: clamp(1rem, 10.42%, 200px);
+}
+
+@utility container-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1920px;
+  padding-inline: clamp(1rem, 5%, 96px);
+}

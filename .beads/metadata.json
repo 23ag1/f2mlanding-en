@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "food2mood_landing",
+  "project_id": "7de244a5-6082-49f9-9dd4-5a79a07a01c1"
+}
