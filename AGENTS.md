@@ -34,6 +34,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Словари обоих языков лежат в `app/i18n.ts` в каждой версии — так компоненты
 остаются общими и переносятся без правок.
 
+### Выкладка
+
+1. Задать домены в `.env.production` (образец — `.env.example`):
+   `NEXT_PUBLIC_SITE_URL` — свой адрес, `NEXT_PUBLIC_ALT_URL` — адрес версии
+   на другом языке.
+2. Собрать: `npm run build` (или `scripts/build.sh` — переживает разрыв SSH).
+   Результат — статика в `out/`.
+3. Отдать `out/` через nginx; образец конфигурации лежит в
+   `deploy/`. На русском домене там же 301 со старых адресов `/en/…`
+   на английский домен: без него фолбэк `try_files` отдаёт на них русскую
+   главную с кодом 200, то есть дубль.
+
 ## Beads Issue Tracker
 
 This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.

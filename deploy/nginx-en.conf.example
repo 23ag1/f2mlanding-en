@@ -1,0 +1,39 @@
+# Английская версия Food2Mood. Статический экспорт Next.js из /var/www/f2m-en/out.
+#
+# Английская версия занимает корень своего домена: /, /for-business/.
+# Языкового префикса в путях нет — он остался только в старых адресах на
+# русском домене, откуда идёт 301 сюда.
+server {
+    listen 443 ssl http2;
+    server_name АНГЛИЙСКИЙ_ДОМЕН;
+
+    ssl_certificate     /etc/letsencrypt/live/АНГЛИЙСКИЙ_ДОМЕН/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/АНГЛИЙСКИЙ_ДОМЕН/privkey.pem;
+
+    root /var/www/f2m-en/out;
+    index index.html;
+
+    # версионный префикс статики (assetPrefix в next.config)
+    location ^~ /s2/_next/ {
+        alias /var/www/f2m-en/out/_next/;
+        try_files $uri =404;
+        add_header Cache-Control "no-cache, must-revalidate";
+    }
+
+    location /_next/static/ {
+        try_files $uri =404;
+        add_header Cache-Control "no-cache, must-revalidate";
+    }
+
+    location ~* \.(?:woff2?|ttf|otf|png|jpg|jpeg|webp|svg|mp4|ico)$ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location / {
+        try_files $uri $uri/ $uri.html /index.html;
+        add_header Cache-Control "no-cache, must-revalidate";
+    }
+
+    error_page 404 /404.html;
+}
