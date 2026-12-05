@@ -77,7 +77,7 @@ const RU: Product[] = [
     line: "Показывает официанту вкусы и ограничения гостя до заказа и что предложить дальше.",
     result: {
       value: "+5%",
-      caption: "к выручке допродажами в сети кофеен за первую неделю A/B-теста",
+      caption: "к выручке допродажами в сети ресторанов через целевые инструменты",
       status: "измерено · A/B",
     },
     photo: "планшет официанта у стола во время сервиса — снимок ставится сюда",
@@ -162,7 +162,7 @@ const EN: Product[] = [
     line: "Shows the waiter the guest tastes and restrictions before the order, and what to offer next.",
     result: {
       value: "+5%",
-      caption: "upsell revenue at a coffee chain in the first week of an A/B test",
+      caption: "upsell revenue at a restaurant chain through targeted tools",
       status: "measured · A/B",
     },
     photo: "the waiter tablet at the table during service — photo goes here",

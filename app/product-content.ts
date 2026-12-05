@@ -98,7 +98,7 @@ const RU: Record<string, ProductStory> = {
         { title: "Задания на смену", text: "Управляющий ставит цель и видит, как она выполняется." },
       ],
     },
-    resultNote: "Замер за первую неделю работы в приложении сети кофеен.",
+    resultNote: "Замер за первую неделю работы в приложении сети ресторанов.",
   },
 
   audiences: {
@@ -218,7 +218,7 @@ const EN: Record<string, ProductStory> = {
         { title: "Shift tasks", text: "The manager sets a goal and sees how it is going." },
       ],
     },
-    resultNote: "Measured over the first week of work in a coffee chain app.",
+    resultNote: "Measured over the first week of work in a restaurant chain app.",
   },
   audiences: {
     phrase: "Picks for the mailing only the guests the dish actually suits.",

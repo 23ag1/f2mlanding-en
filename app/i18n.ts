@@ -12,7 +12,7 @@ export const DICT = {
     hero: {
       title: ["Рекомендации,", "которые делают допродажи"],
       cardLabel: "Рекомендательный движок",
-      /* Одна цифра — одна строка. Прежде результат кофеен стоял дважды под
+      /* Одна цифра — одна строка. Прежде результат допродаж стоял дважды под
          разными подписями (+5% и +4%): барабан показывал противоречие сам. */
       metrics: [
         { label: "Измерено", caption: "Средний чек", value: "+10,6%" },
@@ -33,7 +33,7 @@ export const DICT = {
       contact: "Как подключить",
       consult: "Получить консультацию",
       cardA: { label: "Средний чек в ресторане", value: "+10,6%" },
-      cardB: ["Допродажи в сети кофеен", "+5% за первую неделю"],
+      cardB: ["Допродажи в сети ресторанов", "+5% за первую неделю"],
     },
     common: {
       leadCta: "Оставить заявку",
@@ -65,7 +65,7 @@ export const DICT = {
       contact: "How to connect",
       consult: "Get a consultation",
       cardA: { label: "Average check at a restaurant", value: "+10.6%" },
-      cardB: ["Upsells at a coffee chain", "+5% in the first week"],
+      cardB: ["Upsells at a restaurant chain", "+5% in the first week"],
     },
     common: {
       leadCta: "Send a request",

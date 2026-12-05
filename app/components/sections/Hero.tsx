@@ -3,10 +3,8 @@ import { SiteHeader } from "../SiteHeader";
 import { type Lang } from "../../i18n";
 
 /** Первый экран — кадр прежнего сайта во всю ширину (фото из исходного макета
- *  в Figma, не со стока) и жирный заголовок с лаймовым маркером. Поверх кадра,
- *  как продукт поверх поля в референсе Ridgeline, — настоящая подсказка
- *  официанту: стол, гость и три блюда с причиной. Рядом — измеренный
- *  результат. */
+ *  в Figma) и жирный заголовок с лаймовым маркером. Карточку подсказки
+ *  официанту и плашку результата поверх кадра владелец убрал (5.12.2026). */
 const TEXT = {
   ru: {
     title: ["Рекомендации, которые", "делают допродажи"],
@@ -14,10 +12,6 @@ const TEXT = {
     primary: "Оставить заявку",
     secondary: "Как это работает",
     alt: "Гости смеются за столом ресторана",
-    card: "Подсказка официанту",
-    cardAlt: "Приложение официанта: стол 13, гостю 1 предложить чизкейк — гастропара, салат с тунцом — любит рыбу, облепиховый лимонад — хит",
-    value: "+10,6%",
-    caption: "к среднему чеку · измерено",
   },
   en: {
     title: ["Recommendations", "that drive upsells"],
@@ -25,10 +19,6 @@ const TEXT = {
     primary: "Send a request",
     secondary: "How it works",
     alt: "Guests laughing at a restaurant table",
-    card: "Hint for the waiter",
-    cardAlt: "Waiter app: table 13, suggest to guest 1 a cheesecake — pairing, a tuna salad — likes fish, sea-buckthorn lemonade — top seller",
-    value: "+10.6%",
-    caption: "average check · measured",
   },
 } as const;
 
@@ -67,7 +57,7 @@ export function Hero({
       <div className="flex min-h-[720px] flex-col md:min-h-[clamp(720px,92dvh,960px)]">
         <SiteHeader lang={lang} path="/" current={current} onPhoto />
 
-        <div className="container-shell grid flex-1 grid-cols-1 items-end gap-12 pb-12 pt-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pb-16">
+        <div className="container-shell flex flex-1 items-end pb-12 pt-24 lg:pb-16">
           <div className="flex flex-col gap-8">
             <h1 className="text-h1 m-0 text-surf">
               {c.title[0]}
@@ -83,16 +73,6 @@ export function Hero({
             </div>
           </div>
 
-          <figure className="m-0 flex w-full max-w-[440px] flex-col gap-4 justify-self-end">
-            <figcaption className="text-small text-surf/80">{c.card}</figcaption>
-            <div className="overflow-hidden rounded-3xl bg-surf p-2">
-              <img src="/demo/waiter-card.webp" alt={c.cardAlt} width={804} height={330} loading="eager" decoding="async" className="block h-auto w-full rounded-2xl" />
-            </div>
-            <p className="m-0 flex w-fit items-center gap-4 rounded-full bg-surf py-2 pl-2 pr-6">
-              <span className="text-action inline-flex h-10 items-center rounded-full bg-lime px-4 tabular-nums text-ink">{c.value}</span>
-              <span className="text-small text-ink-2">{c.caption}</span>
-            </p>
-          </figure>
         </div>
       </div>
     </section>

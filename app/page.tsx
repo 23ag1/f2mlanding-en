@@ -37,14 +37,14 @@ const PHRASES: Record<"ru" | "en", Record<string, string>> = {
   ru: {
     engine: "Точечные предложения для гостя по правилам, которые задал ресторан.",
   waiter:
-    "Подсказки персоналу в мобильном официанте в двух вариантах: повышающие лояльность через WOW-сервис и максимизирующие чек заказа.",
+    "Подсказки персоналу в мобильном официанте с\u00a0акцентом на WOW-сервис и наполняемость чека.",
   audiences: "Рассылка уходит только тем, кому это блюдо подойдёт.",
   cdp: "Кастомно интегрируемся с вашей CRM или CDP либо предлагаем собственную версию с настройкой программы лояльности.",
   },
   en: {
     engine: "Targeted offers for the guest by the rules the venue sets.",
     waiter:
-      "Staff hints in the mobile waiter in two modes: building loyalty through WOW service, or maximising the order check.",
+      "Staff hints in the mobile waiter, focused on WOW service and a fuller order check.",
     audiences: "The mailing goes only to the guests the dish suits.",
     cdp: "We integrate with your CRM or CDP, or bring our own version with the loyalty programme set up.",
   },

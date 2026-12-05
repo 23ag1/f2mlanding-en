@@ -19,16 +19,23 @@ const DEMO: Record<string, DemoKey> = {
 const TAGS: Record<Lang, Record<string, readonly string[]>> = {
   ru: {
     engine: ["Приложение", "Сайт", "Электронное меню"],
-    waiter: ["Подсказки персоналу", "WOW-сервис", "Чек заказа"],
+    waiter: ["Подсказки персоналу", "WOW-сервис", "Наполняемость заказа"],
     audiences: ["Вкусовой профиль", "Сегменты", "Рассылки"],
     cdp: ["Ваша CRM или CDP", "Своя версия", "Лояльность"],
   },
   en: {
     engine: ["App", "Website", "Digital menu"],
-    waiter: ["Staff hints", "WOW service", "Order check"],
+    waiter: ["Staff hints", "WOW service", "Fuller orders"],
     audiences: ["Taste profile", "Segments", "Mailings"],
     cdp: ["Your CRM or CDP", "Our own version", "Loyalty"],
   },
+};
+
+/** Заголовок главы, если он длиннее названия модуля в реестре: в меню и
+ *  подвале остаётся короткое название, а в ленте — полное. */
+const TITLE: Record<Lang, Record<string, string>> = {
+  ru: { waiter: "Мобильный официант с\u00a0рекомендациями" },
+  en: { waiter: "Waiter assistant with recommendations" },
 };
 
 /** Что идёт в ролике — для тех, кто его не видит. */
@@ -65,7 +72,7 @@ export function railChapters(
       slug: p.slug,
       demo: DEMO[p.slug],
       href: p.href,
-      title: p.title,
+      title: TITLE[lang][p.slug] ?? p.title,
       phrase: phrases[p.slug],
       tags: TAGS[lang][p.slug] ?? [],
       result: p.result,

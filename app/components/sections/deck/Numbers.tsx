@@ -11,7 +11,7 @@ const TEXT = {
     forecast: "прогноз пилота",
     items: [
       { value: "+10,6%", text: "к среднему чеку в ресторане", measured: true },
-      { value: "+5%", text: "к выручке допродажами в сети кофеен", measured: true },
+      { value: "+5%", text: "к выручке допродажами в сети ресторанов", measured: true },
       { value: "+10%", text: "к конверсии в сервисе готовой еды", measured: false },
       { value: "+2%", text: "к обороту в сети ритейла", measured: false },
     ],
@@ -23,7 +23,7 @@ const TEXT = {
     forecast: "pilot forecast",
     items: [
       { value: "+10.6%", text: "average check at a restaurant", measured: true },
-      { value: "+5%", text: "upsell revenue at a coffee chain", measured: true },
+      { value: "+5%", text: "upsell revenue at a restaurant chain", measured: true },
       { value: "+10%", text: "conversion at a ready-meal service", measured: false },
       { value: "+2%", text: "turnover at a retail chain", measured: false },
     ],
