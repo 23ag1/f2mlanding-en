@@ -18,13 +18,17 @@ import { FRAMES } from "../products";
  *  `prefers-reduced-motion` ролик не стартует, остаётся постер. */
 export type DemoKey = keyof typeof DEMOS;
 
+/** Версия записей: меняется при каждой пересъёмке (scripts/demo). Ролик и постер
+ *  кэшируются на сутки; без версии после выкладки браузер мог взять старый постер
+ *  к новому ролику — и на старте был бы скачок, а старые цифры жили бы ещё день. */
+const V = "?v=2";
+
 const DEMOS = {
-  m1: { device: "mb", src: "/demo/m1.mp4", poster: "/demo/m1-poster.webp" },
-  "m2-analytics": { device: "mb", src: "/demo/m2-analytics.mp4", poster: "/demo/m2-analytics-poster.webp" },
-  "m2-cvp": { device: "mb", src: "/demo/m2-cvp.mp4", poster: "/demo/m2-cvp-poster.webp" },
-  "m2-guests": { device: "mb", src: "/demo/m2-guests.mp4", poster: "/demo/m2-guests-poster.webp" },
-  "m2-ideal": { device: "mb", src: "/demo/m2-ideal.mp4", poster: "/demo/m2-ideal-poster.webp" },
-  waiter: { device: "ip", src: "/demo/waiter.mp4", poster: "/demo/waiter-poster.webp" },
+  m1: { device: "mb", src: `/demo/m1.mp4${V}`, poster: `/demo/m1-poster.webp${V}` },
+  "m2-analytics": { device: "mb", src: `/demo/m2-analytics.mp4${V}`, poster: `/demo/m2-analytics-poster.webp${V}` },
+  "m2-cvp": { device: "mb", src: `/demo/m2-cvp.mp4${V}`, poster: `/demo/m2-cvp-poster.webp${V}` },
+  "m2-ideal": { device: "mb", src: `/demo/m2-ideal.mp4${V}`, poster: `/demo/m2-ideal-poster.webp${V}` },
+  waiter: { device: "ip", src: `/demo/waiter.mp4${V}`, poster: `/demo/waiter-poster.webp${V}` },
 } as const;
 
 /** Корпуса уменьшены под страницу: окно экрана в них прозрачное, поэтому

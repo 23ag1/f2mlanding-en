@@ -11,7 +11,6 @@ import { type Product } from "../../../products";
 const DEMO: Record<string, { demo: DemoKey; label: string }> = {
   engine: { demo: "m2-ideal", label: "Панель Food2Mood на ноутбуке: сценарии идеального заказа и порядок категорий в чеке" },
   audiences: { demo: "m2-cvp", label: "Панель Food2Mood на ноутбуке: подбор аудитории по блюдам и список подходящих гостей" },
-  cdp: { demo: "m2-guests", label: "Панель Food2Mood на ноутбуке: база гостей с вкусовыми профилями, сегменты и отбор по метке" },
   waiter: { demo: "waiter", label: "Приложение официанта на телефоне: свои подсказки каждому гостю, блюдо добавляется в заказ одним касанием" },
 };
 import { type ProductStory } from "../../../product-content";
