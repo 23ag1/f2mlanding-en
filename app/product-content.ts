@@ -35,7 +35,7 @@ export type ProductStory = {
 
 const RU: Record<string, ProductStory> = {
   engine: {
-    phrase: "Точечные предложения для гостя по правилам, которые задал ресторан.",
+    phrase: "Базовые и кастомные ML-модели подбирают точечные предложения для гостя — и в них можно проверять свои гипотезы.",
     steps: [
       {
         title: "Узнаёт гостя",
@@ -137,7 +137,7 @@ const RU: Record<string, ProductStory> = {
 
 const EN: Record<string, ProductStory> = {
   engine: {
-    phrase: "Targeted offers for the guest by the rules the venue sets.",
+    phrase: "Base and custom ML models pick targeted offers for the guest — and you can test your own hypotheses on them.",
     steps: [
       { title: "Identifies the guest", text: "The app sends a user id; the engine finds the taste profile and order history." },
       { title: "Builds the offers", text: "Matches the profile against the tagged menu and the venue rules, returns targeted offers." },
@@ -215,33 +215,26 @@ export function storyFor(lang: Lang, slug: string): ProductStory {
   return story;
 }
 
-/** Платформа целиком — для главной и витрины. Акцент — рекомендательная
- *  система: многоуровневая, на базовых и кастомных ML-моделях, с проверкой
- *  гипотез (владелец, 5.12.2026; гипотезы и сравнение с основной моделью
- *  есть в кабинете M1). */
+/** Платформа целиком — для главной и витрины. Акцент — одна большая
+ *  многоуровневая рекомендательная система в трёх модулях (владелец,
+ *  5.12.2026). ML-модели и проверка гипотез — про движок: они в его фразе. */
 export const PLATFORM: Record<Lang, { title: string; line: string; steps: [Step, Step, Step] }> = {
   ru: {
     title: "Одна рекомендательная система на все модули",
-    line: "Внутри — большая многоуровневая рекомендательная система на ML-моделях. Она работает в трёх наших модулях: в меню, в зале и в рассылке.",
+    line: "Внутри — большая многоуровневая рекомендательная система. Она работает в трёх наших модулях: в меню, в зале и в рассылке.",
     steps: [
-      { title: "Профиль гостя", text: "История заказов складывается во вкусы: что гость любит и что не берёт никогда." },
-      {
-        title: "Базовые и кастомные модели",
-        text: "Многоуровневая система ML-моделей подбирает предложения, а под задачи заведения настраиваются свои модели.",
-      },
-      { title: "Ваши гипотезы", text: "Предложите гипотезу — проверим её на модели и сравним с основной по выручке." },
+      { title: "Размечаем меню", text: "Блюда получают признаки: ингредиенты, вкусы, текстуры, формат подачи." },
+      { title: "Собираем профиль", text: "История заказов складывается во вкусы: что гость любит и что не берёт никогда." },
+      { title: "Подсказываем везде", text: "Движок — в меню и приложении, официант — в зале, аудитории — в рассылке." },
     ],
   },
   en: {
     title: "One recommendation system for every module",
-    line: "Inside is a large multi-level recommendation system built on ML models. It runs in our three modules: in the menu, on the floor and in campaigns.",
+    line: "Inside is a large multi-level recommendation system. It runs in our three modules: in the menu, on the floor and in campaigns.",
     steps: [
-      { title: "Guest profile", text: "Order history adds up to tastes: what the guest likes and never takes." },
-      {
-        title: "Base and custom models",
-        text: "A multi-level system of ML models picks the offers, and custom models are tuned to the venue\u2019s tasks.",
-      },
-      { title: "Your hypotheses", text: "Propose a hypothesis — we test it on the model and compare it with the main one by revenue." },
+      { title: "We tag the menu", text: "Dishes get attributes: ingredients, tastes, textures, serving format." },
+      { title: "We build the profile", text: "Order history adds up to tastes: what the guest likes and never takes." },
+      { title: "We hint everywhere", text: "The engine in the menu and app, the waiter on the floor, audiences in campaigns." },
     ],
   },
 };
