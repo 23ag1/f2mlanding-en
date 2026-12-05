@@ -1,0 +1,85 @@
+{
+  "device": "mbp14",
+  "label": "MacBook Pro 14",
+  "file": "mbp14.glb",
+  "size_mm": [
+    312.6,
+    301.2,
+    212.2
+  ],
+  "triangles": 163918,
+  "screen": {
+    "mesh": "Screen",
+    "material": "ScreenMaterial",
+    "resolution_px": [
+      3024,
+      1964
+    ],
+    "size_mm": [
+      301.6,
+      196.1
+    ],
+    "uv": "0..1 fills the display exactly; flipY as three.js defaults"
+  },
+  "orientation": "screen faces +Z, device stands on Y=0, centred on X/Z",
+  "units": "metres",
+  "web_tint": {
+    "color": "#46454a"
+  },
+  "parts": {
+    "aBJxhjUzVIkBmJN": "metal",
+    "AQdtiiJfiakvCKx": "metal",
+    "bckGBpxpLXNHmCa": "metal",
+    "bzDyZTvUFAEJLcq": "trim",
+    "cdsXAgNBwwCPrIE": "metal",
+    "CFihWZPNFpzuzyX": "cover_glass",
+    "cpUmMDYlGqLEAMt": "metal",
+    "dAVNlHAHYLbkxrB": "metal",
+    "DmUcWNXfiLPcftc": "metal",
+    "EBRhBFNqcMTaWWv": "trim",
+    "eFpSjyrDhTgtyuf": "cover_glass",
+    "ELAWKPIQpGuqYuU": "metal",
+    "FmsrGmNZGtSredn": "trim",
+    "fVNvUQeYMdbMNOA": "metal",
+    "IJeReHnhQHJFtgB": "trim",
+    "jbtMEbemwaBHRTw": "trim",
+    "jfSniDGKVWZvpyG": "metal",
+    "JNlPAPsywCtwJrd": "back_panel",
+    "JXvTyELxHLGtnWp": "metal",
+    "KjpcUkkMjGYeXkV": "back_panel",
+    "LBeBZdkKmrJVhJd": "trim",
+    "LQtuXuSGFKsUXjP": "back_panel",
+    "LsmCMkPRBVEEGpg": "metal",
+    "lZDBMTdjXPebUMa": "metal",
+    "lzNeOaWQWAReGok": "trim",
+    "mTDvrHXNRqkIrBd": "metal",
+    "MwJmMcLbTBwQpxl": "trim",
+    "nAIWMiVEtSYdjdZ": "back_panel",
+    "OCxZAMeEkQKexHA": "trim",
+    "qbFEMXRbwPWbFTN": "metal",
+    "QSjoCOCzvxPnLpK": "back_panel",
+    "rFquJMQWzuecHQa": "metal",
+    "sIzFavpnYbDfLWk": "metal",
+    "sonZrhRIQDlQHcy": "metal",
+    "Screen": "screen",
+    "UcEDhfwzyyGMEfj": "trim",
+    "UEFeUEhkJPdlgXF": "metal",
+    "wyClPAIazRlKQnt": "metal",
+    "WyuoVWKMOcOlXJM": "back_panel",
+    "WzbwnVztmigkRgn": "metal",
+    "WZqbfOdYdlPMpRs": "metal",
+    "xiLiwJHfkqIwaTs": "trim",
+    "XodVrcYKiUPGCmX": "dark_trim",
+    "ZroMGzfQtHrkgUh": "metal"
+  },
+  "camera_zone": [],
+  "hinge": {
+    "object": "LidHinge",
+    "axis": "x",
+    "open_rad": 0.0,
+    "closed_rad": 1.91986,
+    "rest_angle_deg": 105.0,
+    "closed_deg": 110,
+    "note": "rotation.x = 0 is fully open; increase to closed_rad to shut the lid. Values outside 0..closed_rad push the lid through the chassis."
+  }
+}

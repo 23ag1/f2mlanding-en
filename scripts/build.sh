@@ -6,10 +6,10 @@
 # поэтому результат можно прочитать позже, даже если соединение оборвалось
 # в середине сборки.
 set -u
-cd /var/www/f2m-en || exit 1
+cd /var/www/f2m-test || exit 1
 
-LOG=/var/www/f2m-en/.build.log
-STATUS=/var/www/f2m-en/.build.status
+LOG=/var/www/f2m-test/.build.log
+STATUS=/var/www/f2m-test/.build.status
 
 : > "$LOG"
 echo "running" > "$STATUS"

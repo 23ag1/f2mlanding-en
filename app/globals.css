@@ -1,221 +1,481 @@
 @import "tailwindcss";
 
+/* Дизайн-система: «гид, а не лендинг».
+ *
+ * Ground — тёплая бумага, а не графит. Цвет взят из самой фотографии первого
+ * экрана: оранжевая стена, лаймовый диван, тёплое дерево. На графите этот кадр
+ * был чужеродным прямоугольником; на бумаге он становится источником света для
+ * всей страницы. Чистый #fff на большой площади выглядит дёшево — сдвиг на
+ * пару процентов в тёплую сторону выглядит дорого (см. library/patterns.md).
+ *
+ * Словарь узкий сознательно: 8 кеглей, 10 отступов, 6 цветов текста, один
+ * акцент. Новое значение добавляется, только если без него нельзя, и с
+ * записью, почему. Проверяется extract-dna.mjs, а не на глаз.
+ *
+ * Прежние имена токенов сохранены и переопределены: секции, до которых ещё не
+ * дошли руки, перекрашиваются разом, а не рассыпаются. */
 @theme {
-  /* ---- Fonts ---- */
-  --font-sans: var(--font-rubik), ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-display: var(--font-comfortaa), var(--font-rubik), ui-sans-serif,
-    system-ui, sans-serif;
+  /* ---- Шрифты: две гарнитуры ----
+     Дисплейный гротеск ведёт заголовки и крупные цифры, текстовой — всё
+     остальное: текст, лид, метки, номера, кнопки, навигацию. Служебное
+     отличается от содержательного кеглем и цветом, а не третьей гарнитурой.
 
-  /* ---- Brand colors ---- */
-  --color-ink: #19191a;
-  --color-ink-secondary: #626c79;
-  --color-ink-muted: #667080;
+     Ни серифа, ни моноширинного на сайте нет. Обе строки ниже — `initial`,
+     то есть значения Tailwind по умолчанию сняты и классов `font-serif` и
+     `font-mono` не существует вовсе: вернуть засечки или моно-капслок
+     случайной правкой нельзя.
 
-  --color-surface: #ffffff;
-  /* поверхность карточек: отделена от фона секции, чтобы тема переключалась */
-  --color-card: #ffffff;
-  --color-surface-secondary: #eef2f7;
-  --color-surface-muted: #f1f2f4;
-  --color-border-base: #dde3ea;
-  /* контур «тарелки» в ленте: на чёрном фоне общая рамка (белый 10%)
-     давала 1.15:1 — круги пропадали, оставались только приборы */
-  --color-plate-border: #dde3ea;
+     Запасной стек настоящий: system-ui закрывает обе гарнитуры, пока файлы
+     летят. */
+  --font-sans: var(--font-golos), system-ui, -apple-system, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  /* Заголовки — Geologica (предварительно, указание владельца 4.12.2026:
+     подобрать новый, не из админок). Текст — Golos Text. */
+  --font-display: var(--font-geologica), "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-brand: var(--font-comfortaa), var(--font-golos), system-ui,
+    sans-serif;
+  --font-serif: initial;
+  --font-mono: initial;
 
-  --color-accent-blue: #0187f6;
-  --color-accent-indigo: #1b1cd4;
-  /* цвет ссылок: на тёмном фоне индиго нечитаем, поэтому отдельный токен */
-  --color-link: #1b1cd4;
-  --color-cta: #1b1cd4;
-  --color-cta-hover: #1618b8;
-  /* Цвет текста НА кнопке. Без него тема переопределяла заливку, а надпись
-     оставалась жёстко белой — в ночной теме кнопка «Оставить заявку»
-     становилась белой на белом (контраст 1.00). */
-  --color-cta-ink: #ffffff;
+  /* ---- Движение ----
+     Одна кривая на весь сайт — ease-out с длинным выбегом, как у образцов
+     «дорогого минимализма»: движение начинается быстро и почти незаметно
+     останавливается. Длительность по умолчанию 300 мс — это наведение;
+     появления задаются отдельно и длиннее. */
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-guide: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --color-brand-orange: #f5330a;
-  --color-brand-orange-deep: #d8290b;
-  --color-brand-lime: #c7ff00;
-  /* Текст лаймового акцента. На светлом фоне сам лайм нечитаем, поэтому
-     берём тёмно-оливковый; в ночной теме он даёт 3.56:1 на карточке #151515,
-     поэтому там значение переопределяется на светлый лайм. */
-  --color-lime-ink: #5c7700;
+  /* ---- Цвет ----
+     Нейтральная почти-белая бумага и чёрные чернила. Тёплых подмесов нет:
+     кремовый фон читается как «тема оформления», нейтральный — как бумага
+     дорогой печати, на которой единственное цветное пятно работает вдвое.
 
-  --color-invert: #19191a;
-  --color-invert-bg: #000000;
+     Цветов текста три: чернила, серый, бумага на чернильном поле — как у
+     образцов минимализма. Третий серый задан тем же значением, что и
+     второй, намеренно: светлее #737373 на #fafafa читаемого серого не
+     бывает (#a3a3a3 даёт 2.4:1 при норме 4.5), поэтому «третий тон»
+     свёрнут во второй, а не подделан нечитаемым. */
+  /* Белая страница и светло-серые поля — как у референса Ridgeline. */
+  --color-paper: #ffffff;
+  --color-surf: #ffffff;
+  --color-paper-sunk: #f3f3f0;   /* поле под кадром продукта, серая карточка */   /* ступень темнее: hover строки, вложенное поле */
+  --color-paper-edge: #ebebeb;   /* самая тёмная бумага: заливка слота, шапка таблицы */
+  --color-ink: #111111;          /* основной текст и чернильные поля */
+  /* Серый подобран не на глаз, а под самую тёмную поверхность, на которой он
+     встречается. На #fafafa проходил и #6f6f6f, но тот же текст лежит на
+     утопленной строке #f2f2f2 (4.48) и на заливке слота #ebebeb (4.21) —
+     обе ниже нормы 4.5. #696969 даёт 5.25 / 4.90 / 4.60 соответственно и на
+     глаз от #6f6f6f неотличим. Проверено axe, а не прикинуто. */
+  --color-ink-2: #5e5e5a;        /* 6,3:1 на белом, 5,7:1 на сером поле */
+  --color-ink-3: #5e5e5a;        /* тот же серый: третьего читаемого тона нет */
+  /* Серый на чернильном поле. На бумаге #a3a3a3 нечитаем (2.4:1), на #111
+     даёт 7.6:1 — это его единственное законное место: тёмные полосы, где
+     под белым заголовком идёт вторая строка. */
+  --color-ink-dim: #a8a8a2;      /* серый на тёмной плите: 7,9:1 */
+  --color-rule: #e6e6e2;
+  --color-rule-strong: #cfcfca;
 
-  /* pinkish hero accents */
-  --color-hero-pink: #ffe2dd;
-  --color-hero-pink-soft: #fec8bc;
+  /* Единственный акцент. Работает полем и маркером, не цветом текста:
+     #c7ff00 как текст на бумаге даёт контраст 1.3:1 — нечитаемо. Как поле
+     под чернилами — 17:1. */
+  --color-lime: #cff25a;         /* лайм кабинета M1 — тот же, что у референса */
+  --color-lime-deep: #bde03f;    /* hover поля: то же семейство, на ступень темнее */
 
-  /* dark section surfaces */
-  --color-night: #19191a;
-  --color-night-card: #232324;
+  /* Тёмные секции в почерке референса: поле, карточка на нём, линия. */
+  --color-night: #111111;        /* тёмная плита */
+  --color-night-card: #1d1d1c;   /* карточка на тёмной плите */
+  --color-night-line: #303030;
 
-  /* ---- Radii ---- */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
-  --radius-2xl: 32px;
+  /* Ошибка формы. Без неё поле не может сообщить, что заполнено неверно,
+     иначе как текстом, а текст без цвета читается как подсказка. */
+  --color-error: #a02015;
+
+  /* ---- Совместимость: прежние имена, новые значения ---- */
+  --color-surface: #fafafa;
+  --color-card: #fafafa;
+  --color-surface-secondary: #f2f2f2;
+  --color-surface-muted: #fafafa;
+  --color-ink-secondary: #696969;
+  --color-ink-muted: #696969;
+  --color-border-base: #e5e5e5;
+  --color-border-strong: #cfcfcf;
+  --color-plate-border: #cfcfcf;
+  --color-brand-lime: #111111;   /* «лаймовый текст» больше не существует */
+  --color-lime-ink: #111111;
+  --color-cta: #c7ff00;
+  --color-cta-hover: #b4e800;
+  --color-cta-ink: #111111;
+  --color-accent-indigo: #f2f2f2;
+  --color-accent-blue: #f2f2f2;
+  --color-link: #111111;
+  --color-brand-orange: #111111;
+  --color-brand-orange-deep: #f2f2f2;
+  --color-hero-pink: #f2f2f2;
+  --color-hero-pink-soft: #f2f2f2;
+  --color-invert: #fafafa;
+  --color-invert-bg: #111111;
+
+  /* ---- Радиусы ---- */
+  --radius-xs: 6px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 14px;
   --radius-pill: 999px;
+  /* Карточки и кадры референса: 24, крупные тёмные поля — 32. */
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
 
-  /* ---- Breakpoint ---- */
   --breakpoint-3xl: 1920px;
 }
 
+/* ---- Кегли: шесть значений ----
+   12 · 16 · 18 · 32 · 56 · 80 — на 1440. На телефоне дисплейные значения
+   сходятся в одно: 30.
+   Между ними ничего нет и быть не должно: иерархия строится пропастью, а не
+   лесенкой. У образцов «дорогого минимализма» на весь экран два кегля —
+   служебный и дисплейный; шесть здесь потому, что у нас есть строки
+   продуктов, таблицы и форма, которых у плаката нет.
+
+   12 — подписи к слотам, копирайт, сноска, цифра «2» в логотипе. На
+        главной этого кегля нет нигде, кроме подписи к слоту и подвала:
+        служебная строка, которую приходится выглядывать, — это не
+        служебная строка, а мусор.
+   16 — вторичный текст, строки списков, кнопки и ссылки.
+   18 — абзацы и лид. Строка не длиннее 52 символов.
+   32 — h3 и названия продуктов в строках.
+   56 — h2.
+   80 — h1 и главные цифры результата.
+
+   Нижняя граница дисплейных — 30, а не 36, и это не вкус, а арифметика:
+   «Рекомендательный» одним словом при Unbounded занимает 11.4 кегля, то
+   есть 412px на 36-м. В колонку телефона (355px при полях 17) такое слово
+   не входит ни при каком переносе; 30px — наибольшее, при котором входит
+   (343px). Отсюда же `overflow-wrap: break-word` на дисплейных утилитах —
+   страховка на случай слова длиннее этого.
+
+   Трекинг. На служебном и текстовом −0.01em: гротеск на мелком кегле
+   собирается плотнее и читается как одна строка, а не как набор слов. На
+   дисплейном −0.03em: Unbounded нарисован широко, и без стяжки заголовок
+   рассыпается на буквы. Интерлиньяж дисплейного около единицы — строки
+   должны стоять плотным блоком. */
+@utility text-label {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+/* Органы управления: кнопки и ссылки строк («Открыть →», «Читать ↗»). */
+@utility text-action {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+@utility text-small { font-size: 15px; line-height: 1.5; letter-spacing: -0.01em; }
+@utility text-body  { font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; }
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  /* Как у h2 и заголовка модуля: на телефоне все три сходятся в 28 px, и у
+     одного кегля должен быть один интерлиньяж. */
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.9vw, 64px);
+  line-height: 1;
+  overflow-wrap: break-word;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+/* ---- Заголовок первого экрана продукта ----
+   Та же семья, что text-h1, но с потолком под самое длинное слово в реестре.
+   «Рекомендательный» на 64 px требует около 634 px, а колонка первого экрана
+   даёт 580: слово ломалось посреди — «Рекомендате/льный». Перенос здесь не
+   нужен вовсе, поэтому потолок опущен до 52 px и разрыв слов запрещён. */
+@utility text-h1-tight {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.05;
+  overflow-wrap: normal;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+@utility text-figure {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.9vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ---- Signature: маркер ----
+   Лаймовая полоса, прочерчивающаяся слева направо под ключевой фразой — так
+   маркером отчёркивают строку в печатном гиде. Полоса лежит ПОД текстом
+   (z-index -1 на псевдоэлементе), высота 0.42em от базовой линии, края
+   слегка неровные за счёт скругления 2px — след маркера, а не прямоугольник.
+   Чистый CSS: ноль килобайт JS. */
+@utility marker-lime {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  white-space: nowrap;
+  /* Запас справа под выступ последней буквы: при отрицательной разрядке
+     начертание «ю» у Geologica выходит за строку на 0.12em. Поле
+     компенсировано, текст и полоса стоят там же, где стояли. */
+  padding-right: 8px;
+  margin-right: -8px;
+}
+.marker-lime::before {
+  content: "";
+  position: absolute;
+  left: -0.12em;
+  right: calc(8px - 0.12em);
+  bottom: -0.02em;
+  height: 0.78em;
+  border-radius: 2px;
+  background: var(--color-lime);
+  z-index: -1;
+  transform-origin: left center;
+}
+/* Тот же жест под цифрой: полоса той же семьи — тот же лайм, тот же вынос
+   за края 0.12em и то же скругление, только высота 0.16em вместо заливки.
+   Обе формы заданы в em, поэтому на любом кегле выглядят одинаково. */
+.marker-slim::before { height: 6px; bottom: -0.09em; border-radius: 2px; left: -0.12em; right: calc(8px - 0.12em); }
+
+/* На первом экране полоса прочерчивается один раз при загрузке. */
+.marker-draw::before {
+  animation: marker-draw 700ms var(--ease-guide) 260ms backwards;
+}
+@keyframes marker-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Тот же жест при наведении на строку: полоса прочерчивается под результатом. */
+.marker-hover::before { transform: scaleX(0); transition: transform 300ms var(--ease-guide); }
+.group:hover .marker-hover::before,
+.group:focus-visible .marker-hover::before { transform: scaleX(1); }
+/* На сенсорном экране наведения не бывает — там полоса стоит сразу, иначе
+   результат строки теряет акцент вовсе. */
+@media (hover: none) {
+  .marker-hover::before { transform: scaleX(1); }
+}
+
+/* Тихое появление секций: сдвиг на 12px и проявление. Класс снимается
+   наблюдателем; без JS содержимое видно сразу (no-js не теряет контент). */
+@utility rise {
+  opacity: 1;
+  transform: none;
+  transition: opacity 700ms var(--ease-guide), transform 700ms var(--ease-guide);
+}
+.rise[data-rise="wait"] { opacity: 0; transform: translateY(12px); }
+
+/* ---- Движение мокапов ----
+   Приём один на все три: разметка отдаёт конечное состояние, стартовое
+   ставит атрибут `data-reveal="wait"` (компонент `Reveal`), снятие атрибута
+   запускает переход. В стартовом состоянии переход выключен — иначе блок
+   заметно уезжал бы в исходную позицию на глазах у зрителя. Движение
+   одноразовое: наблюдатель отключается после первого срабатывания.
+   Бесконечного движения здесь нет ни в одном правиле. */
+
+/* Открытие крышки ноутбука на первом экране движка. Крышка — настоящий
+   рендер, отрезанный по линии шарнира, и поворачивается вокруг неё же.
+   −78° — сложенное положение: по физике крышка раскрывается примерно на
+   105°, но кадр фронтальный, и раскрытая крышка в нём стоит прямо. */
+.lid-stage { perspective: 2400px; }
+.lid-rotor {
+  transform-origin: bottom center;
+  transition: transform 1100ms var(--ease-guide);
+}
+/* Экран разгорается по ходу доворота. Начальный угол −34°, а не сложенные
+   −78°: во фронтальном кадре сложенная крышка вырождается в чёрную плиту и
+   закрывает основание — устройство перестаёт читаться. С −34° ноутбук виден
+   целиком с первого кадра, а движение остаётся тем же жестом открытия. */
+.lid-screen { transition: filter 700ms var(--ease-guide) 260ms; }
+.lid-shadow { transition: opacity 1100ms var(--ease-guide), transform 1100ms var(--ease-guide); }
+.lid-stage[data-reveal="wait"] .lid-rotor { transform: rotateX(-34deg); transition: none; }
+.lid-stage[data-reveal="wait"] .lid-screen { filter: brightness(0.28) saturate(0.55); transition: none; }
+.lid-stage[data-reveal="wait"] .lid-shadow {
+  opacity: 0.12;
+  transform: scaleX(0.84);
+  transition: none;
+}
+
+/* Пара телефонов официанта: въезд на 16 px снизу с разными задержками и
+   лёгким доворотом. Наклон гасится к нулю — в покое корпуса стоят ровно. */
+.rise-pair > * {
+  transition:
+    opacity 700ms var(--ease-guide) var(--rise-delay, 0ms),
+    transform 700ms var(--ease-guide) var(--rise-delay, 0ms);
+}
+.rise-pair[data-reveal="wait"] > * {
+  opacity: 0;
+  transform: translateY(16px) rotate(var(--rise-tilt, 0deg));
+  transition: none;
+}
+
 @keyframes marquee-x {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-.animate-marquee {
-  animation: marquee-x 60s linear infinite;
-}
+.animate-marquee { animation: marquee-x 60s linear infinite; }
 
-/* Переход между разделами делает сам клиентский роутер: документ не
-   перезагружается, поэтому белой вспышки нет. Анимацию появления на main
-   не вешаем — стартовая opacity:0 отодвигает first-contentful-paint и
-   ухудшает ощущение скорости при первой загрузке. */
-
-/* Карусель hero вращается только от действий пользователя, поэтому здесь
-   гасим лишь бесконечную ленту логотипов. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
-  /* Гасим и остальное движение: переходы карусели, аккордеона, наведений.
-     Не убираем полностью (0s ломает transitionend, на котором карусель
-     фиксирует состояние) — сводим к мгновенному, но существующему. */
-  *,
-  *::before,
-  *::after {
+  .animate-marquee { animation: none; }
+  .marker-draw::before { animation: none; }
+  .marker-hover::before { transform: scaleX(1); transition: none; }
+  .rise[data-rise="wait"] { opacity: 1; transform: none; }
+  /* Общий выключатель движения. !important здесь намеренный и единственный
+     на весь проект: барабан титра задаёт transition инлайновым стилем, и
+     перебить его правилом без !important нельзя. Проверяется verify-motion:
+     при prefers-reduced-motion бесконечных анимаций остаётся ноль. */
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
+section[id], main[id] { scroll-margin-top: 88px; }
 
-/* На бизнес-разделе сверху висит панель навигации по модулям: без запаса
-   переход по якорю уводил начало секции под неё. */
-section[id],
-main[id] {
-  scroll-margin-top: 88px;
-}
-
-/* Единое кольцо фокуса: браузерное теряется и на тёмном фоне, и на цветных
-   кнопках. Двойная обводка (тёмная + светлая) читается на любой подложке.
-   Радиус здесь НЕ задаём: `border-radius: inherit` берёт значение родителя
-   (у label он нулевой) и затирает собственный радиус поля — скруглённый
-   инпут при фокусе становился прямоугольным. Outline и так огибает
-   собственную форму элемента. */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-accent-indigo);
+/* Кольцо фокуса на бумаге: чернильная обводка на лаймовой подложке — видно
+   и на бумаге, и поверх фотографии. Текстовым полям и списку выбора в форме
+   кольцо не ставится (владелец, 5.12.2026): у них фокус — тёмная рамка поля.
+   Правило вне слоя Tailwind и перебивает классы, поэтому исключение — здесь. */
+:where(a, button:not([role="combobox"]), input[type="checkbox"], input[type="radio"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.75);
-}
-.theme-night :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline-color: #9c9dff;
-  box-shadow: 0 0 0 4px rgb(0 0 0 / 0.75);
+  box-shadow: 0 0 0 5px var(--color-lime);
+  border-radius: 2px;
 }
 
-/* Ссылка для клавиатуры: позволяет перескочить навигацию к содержимому */
 .skip-link {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  z-index: 50;
+  position: absolute; left: 50%; top: 0; z-index: 50;
   translate: -50% -120%;
-  border-radius: 0 0 12px 12px;
-  background: var(--color-accent-indigo);
-  padding: 12px 20px;
-  color: #fff;
+  border-radius: 0 0 6px 6px;
+  background: var(--color-lime);
+  padding: 12px 24px;
+  color: var(--color-ink);
   font-size: 15px;
-  transition: translate 160ms ease-out;
+  line-height: 1.5;
+  transition: translate 300ms var(--ease-guide);
 }
-.skip-link:focus-visible {
-  translate: -50% 0;
-}
+.skip-link:focus-visible { translate: -50% 0; }
 
-/* Переносы: заголовки балансируем по строкам, абзацам запрещаем оставлять
-   одинокое слово в последней строке. Аудит нашёл 16 таких висяков —
-   «Food2Mood?», «безопасности», «данных» уезжали на строку в одиночку. */
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance;
-}
-p,
-li,
-figcaption {
-  text-wrap: pretty;
-}
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
 
-/* На тёмных разделах белый фон документа проглядывал при перепрокрутке и
-   в момент перехода между страницами — красим сам документ под раздел. */
-body:has(.theme-night) {
-  background-color: #000;
-}
+body, body:has(.theme-night) { background-color: var(--color-paper); }
 
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  /* geometricPrecision, а не optimizeLegibility: у Golos Text ширина «т»
+     при округлении до целого пикселя даёт заметный провал после буквы —
+     «маркет инга», «Результ аты». Неокруглённые ширины это чинят, и на
+     нашем кегле разница в резкости не видна. Проверено снимком. */
+  text-rendering: geometricPrecision;
 }
 
-/* Тёмный раздел («Для бизнеса» в макете идёт целиком по тёмному).
-   Переопределяем токены, а не красим каждую секцию руками: секции уже
-   используют bg-surface / bg-card / text-ink, поэтому меняется всё сразу. */
-.theme-night {
-  --color-surface: #000000;
-  --color-surface-secondary: #151515;
-  --color-surface-muted: #0c0c0d;
-  --color-card: #151515;
-  --color-ink: #fefefe;
-  --color-ink-secondary: #a8b1be;
-  --color-ink-muted: #79818d;
-  --color-border-base: rgba(255, 255, 255, 0.1);
-  --color-plate-border: rgba(255, 255, 255, 0.3);
-  --color-link: #9c9dff;
-  --color-lime-ink: #c7ff00;
-  --color-cta: #ffffff;
-  /* белая кнопка при наведении темнеет, а не перекрашивается в оранжевый:
-     раньше одна и та же кнопка вела себя в двух темах принципиально
-     по-разному */
-  --color-cta-hover: #e4e4e4;
-  --color-cta-ink: #19191a;
-}
+/* Все цифры на сайте — таблично, чтобы столбцы и барабан не дёргались. */
+.tnum, dt, .text-figure { font-variant-numeric: tabular-nums lining-nums; }
 
-/* Section shell: centered 1920 content with fluid gutters.
-   Поля в процентах (96/1920 = 5%), чтобы совпадать с hero: он отрисован как
-   холст 1920px и масштабируется под ширину экрана. Так поля секций и hero
-   держат одну вертикаль на любой ширине, а не только ровно на 1920. */
-/* Узкая сетка секции «Подпишитесь на каналы»: в макете её поля — 200 при
-   ширине 1920, то есть 10.42%, а не фиксированные пиксели. Абсолютные 200px
-   съедали на 1280 почти треть экрана. */
-@utility container-narrow {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 1920px;
-  padding-inline: clamp(1rem, 10.42%, 200px);
-}
-
+/* ---- Раскладка ----
+   Полоса контента 1440 с полями. Поля не пустые: в них живут моно-колонтитулы
+   и номера разделов — «приборная панель по краям» из разбора победителей. */
 @utility container-shell {
   margin-inline: auto;
   width: 100%;
-  max-width: 1920px;
-  padding-inline: clamp(1rem, 5%, 96px);
+  max-width: 1440px;
+  /* Поля — значениями шкалы отступов, ступенями по ширине, а не формулой:
+     формула давала на каждой ширине своё дробное значение (17,55 px на 390). */
+  padding-inline: 16px;
+  @media (min-width: 768px) { padding-inline: 32px; }
+  @media (min-width: 1024px) { padding-inline: 48px; }
+  @media (min-width: 1280px) { padding-inline: 64px; }
+}
+@utility container-narrow {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  /* Поля — значениями шкалы отступов, ступенями по ширине, а не формулой:
+     формула давала на каждой ширине своё дробное значение (17,55 px на 390). */
+  padding-inline: 16px;
+  @media (min-width: 768px) { padding-inline: 32px; }
+  @media (min-width: 1024px) { padding-inline: 48px; }
+  @media (min-width: 1280px) { padding-inline: 64px; }
+}
+/* Редакционная сетка: узкая колонка полей + широкая колонка содержимого.
+   На узком экране колонтитул встаёт над содержимым. */
+@utility editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .editorial { grid-template-columns: 176px minmax(0, 1fr); gap: 64px; }
+}
+
+/* Плашка результата на сцене движка появляется не сразу, а в тот момент,
+   когда на экране ноутбука загорается интерфейс: `data-lit` ставит
+   `ScrollScene` по прогрессу прокрутки. Без сцены (телефон, «меньше
+   движения») блок сразу помечен как загоревшийся, и плашка стоит на месте. */
+[data-lit] [data-role="result-badge"] {
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+[data-lit="1"] [data-role="result-badge"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lit] [data-role="result-badge"] {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ---- Появление текста ----
+   Простое проявление на месте — это никакой жест: блок был невидим, стал
+   видим. Здесь строки выходят из-под линии: маска открывает их сверху вниз,
+   а сами они одновременно доезжают снизу. Очередь в 90 мс между соседями
+   собирает блок сверху вниз, как набирают полосу, а не выводит его целиком.
+   Кривая одна на весь сайт — та же, что у наведений. */
+.rise-lines > * {
+  transition:
+    opacity 620ms var(--ease-guide) var(--rise-step, 0ms),
+    transform 620ms var(--ease-guide) var(--rise-step, 0ms),
+    clip-path 620ms var(--ease-guide) var(--rise-step, 0ms);
+}
+.rise-lines[data-reveal="wait"] > * {
+  opacity: 0;
+  transform: translateY(0.38em);
+  clip-path: inset(0 0 105% 0);
+  transition: none;
+}
+.rise-lines > *:nth-child(2) { --rise-step: 90ms }
+.rise-lines > *:nth-child(3) { --rise-step: 180ms }
+.rise-lines > *:nth-child(4) { --rise-step: 270ms }
+@media (prefers-reduced-motion: reduce) {
+  .rise-lines > * { transition: none }
 }

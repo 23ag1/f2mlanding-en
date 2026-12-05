@@ -1,0 +1,121 @@
+{
+ "canvas": [
+  1400,
+  1000
+ ],
+ "devices": {
+  "mbp": {
+   "src": "/rail/mbp.webp",
+   "corners": [
+    [
+     197.6,
+     129.6
+    ],
+    [
+     902.6,
+     111.7
+    ],
+    [
+     969.9,
+     581.5
+    ],
+    [
+     248.7,
+     623.5
+    ]
+   ],
+   "tight": [
+    115,
+    33,
+    1193,
+    815
+   ]
+  },
+  "iphone": {
+   "src": "/rail/iphone.webp",
+   "corners": [
+    [
+     441.3,
+     103
+    ],
+    [
+     785.7,
+     100.5
+    ],
+    [
+     782.6,
+     882
+    ],
+    [
+     442.8,
+     905.9
+    ]
+   ],
+   "tight": [
+    345,
+    7,
+    533,
+    987
+   ]
+  },
+  "ipad": {
+   "src": "/rail/ipad.webp",
+   "corners": [
+    [
+     353.3,
+     155
+    ],
+    [
+     1002,
+     137.2
+    ],
+    [
+     995.4,
+     643.3
+    ],
+    [
+     355.3,
+     683.4
+    ]
+   ],
+   "tight": [
+    213,
+    61,
+    898,
+    702
+   ]
+  }
+ },
+ "screens": {
+  "engine": {
+   "src": "/rail/screens/engine.webp",
+   "width": 1600,
+   "height": 1040,
+   "radius": 0
+  },
+  "waiter": {
+   "src": "/rail/screens/waiter.webp",
+   "width": 736,
+   "height": 1600,
+   "radius": 148.9,
+   "island": {
+    "x": 253.9,
+    "y": 26.2,
+    "w": 228.2,
+    "h": 65.9
+   }
+  },
+  "audiences": {
+   "src": "/rail/screens/audiences.webp",
+   "width": 1600,
+   "height": 1200,
+   "radius": 37.8
+  },
+  "cdp": {
+   "src": "/rail/screens/cdp.webp",
+   "width": 1466,
+   "height": 944,
+   "radius": 0
+  }
+ }
+}

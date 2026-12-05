@@ -4,7 +4,7 @@ import { chromium } from "/usr/lib/node_modules/playwright/index.mjs";
 
 const PAGES = ["/", "/for-business/"];
 const WIDTHS = [390, 768, 1024, 1152, 1280, 1440, 1512, 1600, 1728, 1920];
-const BASE = process.env.SITE_BASE ?? "https://en.f2m.23ag.one";
+const BASE = "https://f2m.23ag.one";
 
 const b = await chromium.launch();
 let problems = 0;

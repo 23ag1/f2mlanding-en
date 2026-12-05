@@ -1,227 +1,100 @@
-import Link from "next/link";
-import Image from "next/image";
-import { ScaledCanvas } from "../ScaledCanvas";
-import { HeroCarousel } from "../HeroCarousel";
-import { PageSwitcher } from "../PageSwitcher";
-import { MetricFlip } from "../MetricFlip";
-import { LangSwitch } from "../LangSwitch";
-import { DICT, type Lang } from "../../i18n";
-import { MobileHeader } from "../MobileHeader";
+import { PillLink } from "../Pill";
+import { SiteHeader } from "../SiteHeader";
+import { type Lang } from "../../i18n";
 
-const HEADING_GRADIENT =
-  "linear-gradient(88.4deg in oklab, #fefefe 12%, #ffd0c7 34%, #fefefe 52%, #ffd0c7 70%, #fefefe 90%)";
+/** Первый экран — кадр прежнего сайта во всю ширину (фото из исходного макета
+ *  в Figma, не со стока) и жирный заголовок с лаймовым маркером. Поверх кадра,
+ *  как продукт поверх поля в референсе Ridgeline, — настоящая подсказка
+ *  официанту: стол, гость и три блюда с причиной. Рядом — измеренный
+ *  результат. */
+const TEXT = {
+  ru: {
+    title: ["Рекомендации, которые", "делают допродажи"],
+    lede: "Для ресторанов, продуктового ритейла и доставки. Работаем в приложении, QR-меню, мобильном официанте и CRM.",
+    primary: "Оставить заявку",
+    secondary: "Как это работает",
+    alt: "Гости смеются за столом ресторана",
+    card: "Подсказка официанту",
+    cardAlt: "Приложение официанта: стол 13, гостю 1 предложить чизкейк — гастропара, салат с тунцом — любит рыбу, облепиховый лимонад — хит",
+    value: "+10,6%",
+    caption: "к среднему чеку · измерено",
+  },
+  en: {
+    title: ["Recommendations", "that drive upsells"],
+    lede: "For restaurants, grocery retail and delivery. We work in the app, the QR menu, the mobile waiter and the CRM.",
+    primary: "Send a request",
+    secondary: "How it works",
+    alt: "Guests laughing at a restaurant table",
+    card: "Hint for the waiter",
+    cardAlt: "Waiter app: table 13, suggest to guest 1 a cheesecake — pairing, a tuna salad — likes fish, sea-buckthorn lemonade — top seller",
+    value: "+10.6%",
+    caption: "average check · measured",
+  },
+} as const;
 
-function Logo({ className = "" }: { className?: string }) {
-  return (
-    <span
-      className={`font-display font-medium text-white ${className}`}
-      aria-label="food2mood"
-    >
-      food
-      <span className="font-bold align-baseline text-[0.645em]">2</span>
-      mood
-    </span>
-  );
-}
-
-type HeroProps = {
-  /** Заголовок первого экрана построчно: на десктопе строки разделяются
-   *  переносами по макету, на узком экране склеиваются в обычный текст. */
-  title: string[];
-  /** Пара кнопок под заголовком (на главной в макете их нет). */
+export function Hero({
+  current = "/",
+  lang = "ru",
+}: {
+  title?: string[];
   cta?: boolean;
-  /** Активная страница для пилюль в шапке. */
   current?: string;
-  /** Язык раздела: строки берутся из словаря. */
   lang?: Lang;
-};
-
-/* ----------------------------- DESKTOP ----------------------------- */
-
-function HeroDesktop({ title, cta = false, current = "/", lang = "ru" }: HeroProps) {
-  const d = DICT[lang];
+}) {
+  const c = TEXT[lang];
   return (
-    <ScaledCanvas
-      width={1920}
-      height={1268}
-      className="mx-auto hidden max-w-[1920px] lg:block"
-    >
-      <div className="absolute inset-0 bg-white" />
-
-      {/* Background photo — геометрия из макета: 1942x1241 на (-21, 24),
-          то есть кадр шире холста и чуть выходит за левый край. Форму окна
-          и вырез под кружок задаёт белый оверлей поверх. */}
-      <div className="absolute left-[-21px] top-[24px] h-[1241px] w-[1942px] overflow-hidden">
-        <Image
+    <section className="relative isolate w-full bg-night">
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/assets/hero/hero-bg-mobile.webp" />
+        <img
           src="/assets/hero/hero-bg.webp"
-          alt="Две девушки в ресторане за столом"
-          fill
-          priority
-          sizes="1920px"
-          className="object-cover object-[50%_38%]"
+          alt={c.alt}
+          width={2400}
+          height={1610}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[42%_28%] md:object-[50%_42%]"
         />
-      </div>
-
-      {/* Затемнение верхней части фото. Белые шапка и партнёрские подписи
-          лежат на самом светлом участке кадра: попиксельно знак Сбера давал
-          2.31:1, подпись — 2.44:1. Скрим поднимает их, не трогая цвета. */}
+      </picture>
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
-        style={{
-          backgroundImage:
-            "linear-gradient(in oklab, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.32) 45%, rgba(0,0,0,0) 100%)",
-        }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(17,17,17,0.92)_0%,rgba(17,17,17,0.55)_34%,rgba(17,17,17,0)_62%),linear-gradient(to_right,rgba(17,17,17,0.55)_0%,rgba(17,17,17,0)_58%),linear-gradient(to_bottom,rgba(17,17,17,0.5)_0%,rgba(17,17,17,0)_24%)]"
       />
 
-      {/* Карточки «17%» — одно 3D-кольцо; зелёной становится та, что в центре */}
-      <HeroCarousel lang={lang} />
+      {/* На телефоне подзаголовок ложится на лицо в кадре — кадр темнее. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[rgba(17,17,17,0.35)] md:hidden" />
 
-      {/* White frame overlay (with bottom notch for the mascot) */}
-      <img
-        src="/assets/hero/subtract-overlay.svg"
-        alt=""
-        className="pointer-events-none absolute inset-0 h-[1268px] w-[1920px]"
-      />
+      <div className="flex min-h-[720px] flex-col md:min-h-[clamp(720px,92dvh,960px)]">
+        <SiteHeader lang={lang} path="/" current={current} onPhoto />
 
-      {/* Шапка одним рядом: логотип, переключатель, действия — единая
-          вертикаль на всех страницах (x=96, y=96; отступ до переключателя 50
-          даёт его макетную позицию x=345) */}
-      <div className="absolute left-[96px] top-[96px] flex w-[1728px] items-center gap-[50px]">
-        <Logo className="text-[34px]" />
-        <PageSwitcher lang={lang} current={current} />
-        <LangSwitch lang={lang} path="/" className="border-white/30 text-white hover:bg-white/10" />
-        <div className="ml-auto flex items-center gap-[24px]">
-          <Link
-            href={`/for-business/#lead`}
-            className="flex min-h-[44px] items-center gap-[8px] text-[17px] text-white transition-opacity hover:opacity-80"
-          >
-            {d.hero.consult}
-            <img src="/assets/hero/icon-messages.svg" alt="" className="h-[20px] w-[20px]" />
-          </Link>
-          <Link
-            href={`/for-business/#lead`}
-            className="flex h-11 items-center justify-center rounded-full bg-hero-pink px-5 text-[15px] leading-[20px] text-ink transition-colors hover:bg-[#ffd0c7]"
-          >
-            {d.hero.contact}
-          </Link>
-        </div>
-      </div>
-
-      {/* Sber badge */}
-      <div className="absolute left-[96px] top-[270px] flex w-[263px] items-start gap-[16px]">
-        <Image src="/assets/hero/logo-sber-solid.png" alt="СберБанк" width={77} height={41} className="mt-[2px]" />
-        <p className="w-[170px] text-[17px] leading-[23px] text-white">
-          {d.hero.partnerSber}
-        </p>
-      </div>
-
-      {/* RBK badge */}
-      {/* Ассет logo-rbk.png содержит не знак РБК, а белый клин — вырезанный
-          кусок графики. Пока нет настоящего логотипа, блок несёт только
-          подпись: битая картинка хуже её отсутствия. */}
-      <div className="absolute left-[1580px] top-[344px] flex w-[244px] items-start gap-[16px]">
-        <div className="w-[199px] text-white">
-          <p className="text-[17px] leading-[23px]">{d.hero.partnerRbk}</p>
-          <p className="mt-[6px] w-[199px] text-[11px] italic leading-[13px]">
-            {d.hero.partnerQuote}
-          </p>
-        </div>
-      </div>
-
-      {/* Heading + CTA */}
-      <div className="absolute left-1/2 top-[198px] flex w-[1240px] -translate-x-1/2 flex-col items-center gap-[28px]">
-        <p
-          className="m-0 bg-clip-text text-center text-[64px] font-normal leading-[68px] text-transparent"
-          style={{ backgroundImage: HEADING_GRADIENT }}
-        >
-          {title.map((line, i) => (
-            <span key={line}>
-              {i > 0 && <br />}
-              {line}
-            </span>
-          ))}
-        </p>
-        {cta && (
-          <div className="flex items-center gap-[8px] rounded-full p-[4px]">
-            <Link href={`/for-business/#lead`} className="flex h-[52px] items-center rounded-full bg-hero-pink px-6 text-[17px] text-ink transition-colors hover:bg-[#ffd0c7]">
-              Связаться с нами
-            </Link>
-            <Link href="/for-business/" className="flex h-[52px] items-center rounded-full bg-accent-indigo px-6 text-[17px] text-white transition-colors hover:bg-[#1618b8]">
-              Протестировать
-            </Link>
+        <div className="container-shell grid flex-1 grid-cols-1 items-end gap-12 pb-12 pt-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pb-16">
+          <div className="flex flex-col gap-8">
+            <h1 className="text-h1 m-0 text-surf">
+              {c.title[0]}
+              <br />
+              <span className="marker-lime marker-draw text-ink">{c.title[1]}</span>
+            </h1>
+            <p className="text-body m-0 max-w-[46ch] text-surf/80">{c.lede}</p>
+            <div className="flex flex-wrap gap-4">
+              <PillLink href="/products/#lead">{c.primary}</PillLink>
+              <PillLink href="/products/" tone="ghost-light">
+                {c.secondary}
+              </PillLink>
+            </div>
           </div>
-        )}
-      </div>
 
-      {/* Mascot bubble in the bottom notch.
-          Размеры натуральные из Figma: круг 155, лого 111.8x54.
-          Вырез — полукруг R=118 с центром (960.5, 1114); круг посажен
-          концентрично ему, поэтому отступ по всей дуге одинаковый — 40.5px. */}
-      <div className="absolute left-1/2 top-[1037px] flex h-[155px] w-[155px] -translate-x-1/2 items-center justify-center">
-        <img src="/assets/hero/mascot-ring.svg" alt="" className="absolute inset-0 h-full w-full" />
-        <img src="/assets/hero/mascot-ouo.svg" alt="Food2Mood" className="relative w-[112px]" />
-      </div>
-    </ScaledCanvas>
-  );
-}
-
-/* ----------------------------- MOBILE ----------------------------- */
-
-function HeroMobile({ title, cta = false, current = "/", lang = "ru" }: HeroProps) {
-  const d = DICT[lang];
-  return (
-    <div className="lg:hidden">
-      <MobileHeader lang={lang} path="/" current={current} />
-
-      {/* Заголовок вынесен из фото: поверх снимка он ложился на светлые
-          участки и лица, читался плохо и занимал четыре строки по центру. */}
-      <div className="container-shell flex flex-col gap-5 pb-6 pt-2">
-        <h1 className="m-0 text-[30px] font-medium leading-[1.08] text-ink sm:text-[38px]">
-          {title.join(" ")}
-        </h1>
-
-        <div className="relative overflow-hidden rounded-[24px]">
-          <div className="relative aspect-[4/5] w-full sm:aspect-[4/3]">
-            <Image
-              src="/assets/hero/hero-bg.webp"
-              alt="Две девушки в ресторане"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-[50%_62%]"
-            />
-            {/* метрика — компактной плашкой в углу, а не поверх лиц;
-                значений несколько, плашка их перелистывает */}
-            <MetricFlip metrics={[...DICT[lang].hero.metrics]} className="absolute bottom-3 left-3 right-3" />
-          </div>
+          <figure className="m-0 flex w-full max-w-[440px] flex-col gap-4 justify-self-end">
+            <figcaption className="text-small text-surf/80">{c.card}</figcaption>
+            <div className="overflow-hidden rounded-3xl bg-surf p-2">
+              <img src="/demo/waiter-card.webp" alt={c.cardAlt} width={804} height={330} loading="eager" decoding="async" className="block h-auto w-full rounded-2xl" />
+            </div>
+            <p className="m-0 flex w-fit items-center gap-4 rounded-full bg-surf py-2 pl-2 pr-6">
+              <span className="text-action inline-flex h-10 items-center rounded-full bg-lime px-4 tabular-nums text-ink">{c.value}</span>
+              <span className="text-small text-ink-2">{c.caption}</span>
+            </p>
+          </figure>
         </div>
       </div>
-
-      {/* CTA */}
-      {cta && (
-      <div className="container-shell flex flex-col items-center gap-3 py-6">
-        <div className="flex w-full max-w-sm gap-2">
-          <Link href={`/for-business/#lead`} className="flex flex-1 items-center justify-center rounded-full bg-hero-pink px-4 py-3 text-[15px] text-ink transition-colors hover:bg-[#ffd0c7]">
-            {d.hero.contact}
-          </Link>
-          <Link href="/for-business/" className="flex flex-1 items-center justify-center rounded-full bg-accent-indigo px-4 py-3 text-[15px] text-white transition-colors hover:bg-[#1618b8]">
-            {d.hero.test}
-          </Link>
-        </div>
-      </div>
-      )}
-    </div>
-  );
-}
-
-export function Hero(props: HeroProps) {
-  return (
-    <section className="relative w-full bg-white">
-      {/* единственный H1 страницы: видимые заголовки ниже продублированы
-          для десктопа и мобильного, поэтому они размечены как параграфы */}
-      <h1 className="sr-only">{props.title.join(" ")}</h1>
-      <HeroDesktop {...props} />
-      <HeroMobile {...props} />
     </section>
   );
 }

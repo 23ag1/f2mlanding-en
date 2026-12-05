@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Food2Mood — мокапы</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin:0; padding:40px 24px 80px; background:#0d0f12; color:#e8ecf5;
+         font:15px/1.55 system-ui, -apple-system, sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto }
+  h1 { font-size:24px; margin:0 0 6px; letter-spacing:-.01em }
+  .sub { opacity:.55; margin:0 0 40px }
+  section { margin:0 0 48px }
+  h2 { font-size:17px; margin:0 0 3px }
+  .meta { opacity:.55; font-size:13px; margin:0 0 14px }
+  .stage { border-radius:12px; overflow:hidden; background:
+      linear-gradient(45deg,#ffffff0d 25%,#0000 25% 50%,#ffffff0d 50% 75%,#0000 75%) 0 0/18px 18px,
+      #16191f; }
+  img, video { display:block; width:100%; height:auto }
+  .half { max-width:480px }
+  a { color:#9ecbff }
+  .files { font-size:13px; opacity:.75; margin-top:10px }
+  .files code { background:#ffffff12; padding:1px 6px; border-radius:4px }
+</style>
+<div class="wrap">
+<h1>Food2Mood — мокапы</h1>
+<p class="sub">Графитовые корпуса, экраны без тональной коррекции. Шахматка — прозрачный фон.</p>
+
+<section>
+  <h2>1 · Витрина</h2>
+  <p class="meta">2400×1500 · PNG с альфой · контактные тени</p>
+  <div class="stage"><img src="src/f2m_showcase.png" alt="витрина"></div>
+  <p class="files">Отдача: <code>src/f2m_showcase.png</code> + <code>src/f2m_showcase.screens.json</code></p>
+</section>
+
+<section>
+  <h2>2 · Открытие крышки MacBook</h2>
+  <p class="meta">72 кадра · 30 fps · 2000×1300 · 20°→105°, экран зажигается на 17–27</p>
+  <div class="stage"><video src="f2m_lid.mp4" autoplay muted loop playsinline></video></div>
+  <p class="files">Отдача: <code>src/f2m_lid/frame_0000…0071.png</code> + <code>screen.json</code>. Видео здесь — только для просмотра.</p>
+</section>
+
+<section>
+  <h2>3 · Поворот телефона</h2>
+  <p class="meta">90 кадров · 30 fps · 1200×1600 · −10°→+10°→−10°, петля бесшовная</p>
+  <div class="stage half"><video src="f2m_phone.mp4" autoplay muted loop playsinline></video></div>
+  <p class="files">Отдача: <code>src/f2m_phone/frame_0000…0089.png</code> + <code>screen.json</code></p>
+</section>
+</div>

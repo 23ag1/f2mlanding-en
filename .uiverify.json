@@ -1,0 +1,21 @@
+{
+  "urls": [
+    "https://test.f2m.23ag.one/",
+    "https://test.f2m.23ag.one/products/",
+    "https://test.f2m.23ag.one/products/engine/",
+    "https://test.f2m.23ag.one/products/waiter/",
+    "https://test.f2m.23ag.one/products/audiences/",
+    "https://test.f2m.23ag.one/products/cdp/"
+  ],
+  "breakpoints": [
+    { "name": "mobile", "width": 390, "height": 844 },
+    { "name": "tablet", "width": 768, "height": 1024 },
+    { "name": "laptop", "width": 1280, "height": 800 },
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "wide", "width": 1920, "height": 1080 }
+  ],
+  "outDir": ".uiverify-out",
+  "ignoreOverlap": [],
+  "ignoreConsole": [],
+  "skipAxe": false
+}

@@ -1,0 +1,105 @@
+{
+ "mb": {
+  "label": "MacBook Pro 16″ (M5) Space Black — Apple Design Resources, Product Bezels",
+  "body": "/screens/frames/mb-body.png",
+  "lid": "/screens/frames/mb-lid.png",
+  "base": "/screens/frames/mb-base.png",
+  "mask": "/screens/frames/mb-mask.png",
+  "canvas": [
+   4220,
+   2577
+  ],
+  "screen": {
+   "x": 382,
+   "y": 56,
+   "w": 3456,
+   "h": 2234,
+   "radius": 60
+  },
+  "screenPct": {
+   "x": 9.052,
+   "y": 2.173,
+   "w": 81.896,
+   "h": 86.69
+  },
+  "hingeY": 2412,
+  "hingeYPct": 93.597,
+  "lidSize": [
+   4220,
+   2412
+  ],
+  "baseSize": [
+   4220,
+   165
+  ],
+  "dpr": 2,
+  "cssScreen": [
+   1728,
+   1117
+  ],
+  "symmetryPct": 100.0
+ },
+ "ipad": {
+  "label": "iPad Pro 13″ (M5) Space Black, портрет — Apple Design Resources, Product Bezels",
+  "body": "/screens/frames/ipad-body.png",
+  "mask": "/screens/frames/ipad-mask.png",
+  "canvas": [
+   2249,
+   2936
+  ],
+  "screen": {
+   "x": 90,
+   "y": 94,
+   "w": 2064,
+   "h": 2752,
+   "radius": 65
+  },
+  "screenPct": {
+   "x": 4.002,
+   "y": 3.202,
+   "w": 91.774,
+   "h": 93.733
+  },
+  "dpr": 2,
+  "cssScreen": [
+   1032,
+   1376
+  ],
+  "symmetryPct": 99.895
+ },
+ "ip": {
+  "label": "iPhone 16 Pro Black Titanium, портрет — Apple Design Resources, Product Bezels",
+  "body": "/screens/frames/ip-body.png",
+  "mask": "/screens/frames/ip-mask.png",
+  "canvas": [
+   1308,
+   2710
+  ],
+  "screen": {
+   "x": 51,
+   "y": 44,
+   "w": 1206,
+   "h": 2622,
+   "radius": 244
+  },
+  "screenPct": {
+   "x": 3.899,
+   "y": 1.624,
+   "w": 92.202,
+   "h": 96.753
+  },
+  "island": {
+   "x": 416,
+   "y": 43,
+   "w": 374,
+   "h": 108,
+   "note": "координаты в ОКНЕ ЭКРАНА, не в канве корпуса; в канве [467..840]×[87..194]"
+  },
+  "dpr": 3,
+  "cssScreen": [
+   402,
+   874
+  ],
+  "symmetryPct": 99.981
+ }
+}

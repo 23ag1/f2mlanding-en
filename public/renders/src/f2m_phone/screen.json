@@ -1,0 +1,109 @@
+{
+  "device": "iphone17pm",
+  "mode": "hero",
+  "fps": 30,
+  "frames": 90,
+  "screen_px": [
+    1320,
+    2868
+  ],
+  "note": "The device turns every frame; overlay live content on a still frame only, using that frame's corners.",
+  "keyframes": {
+    "frame_0000": {
+      "render_size": [
+        1200,
+        1600
+      ],
+      "corners_px": {
+        "top_left": [
+          301.47,
+          135.57
+        ],
+        "top_right": [
+          922.11,
+          131.88
+        ],
+        "bottom_right": [
+          912.05,
+          1478.39
+        ],
+        "bottom_left": [
+          313.96,
+          1445.01
+        ]
+      },
+      "bbox_px": {
+        "x": 301.47,
+        "y": 131.88,
+        "w": 620.64,
+        "h": 1346.51
+      },
+      "quad_is_rect": false,
+      "overlay_hint": "matrix3d"
+    },
+    "frame_0045": {
+      "render_size": [
+        1200,
+        1600
+      ],
+      "corners_px": {
+        "top_left": [
+          277.47,
+          131.88
+        ],
+        "top_right": [
+          900.97,
+          135.56
+        ],
+        "bottom_right": [
+          891.94,
+          1445.06
+        ],
+        "bottom_left": [
+          291.2,
+          1478.44
+        ]
+      },
+      "bbox_px": {
+        "x": 277.47,
+        "y": 131.88,
+        "w": 623.5,
+        "h": 1346.56
+      },
+      "quad_is_rect": false,
+      "overlay_hint": "matrix3d"
+    },
+    "frame_0089": {
+      "render_size": [
+        1200,
+        1600
+      ],
+      "corners_px": {
+        "top_left": [
+          301.4,
+          135.56
+        ],
+        "top_right": [
+          922.11,
+          131.89
+        ],
+        "bottom_right": [
+          912.04,
+          1478.34
+        ],
+        "bottom_left": [
+          313.9,
+          1445.05
+        ]
+      },
+      "bbox_px": {
+        "x": 301.4,
+        "y": 131.89,
+        "w": 620.71,
+        "h": 1346.45
+      },
+      "quad_is_rect": false,
+      "overlay_hint": "matrix3d"
+    }
+  }
+}

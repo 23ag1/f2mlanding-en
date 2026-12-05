@@ -1,0 +1,40 @@
+{
+  "render_size": [
+    2000,
+    1300
+  ],
+  "corners_px": {
+    "top_left": [
+      620.36,
+      161.28
+    ],
+    "top_right": [
+      1405.83,
+      146.83
+    ],
+    "bottom_right": [
+      1455.19,
+      641.35
+    ],
+    "bottom_left": [
+      701.28,
+      628.73
+    ]
+  },
+  "bbox_px": {
+    "x": 620.36,
+    "y": 146.83,
+    "w": 834.83,
+    "h": 494.52
+  },
+  "quad_is_rect": false,
+  "overlay_hint": "matrix3d",
+  "device": "mbp14",
+  "mode": "hero",
+  "screen_px": [
+    3024,
+    1964
+  ],
+  "poster_frame": 71,
+  "fps": 30
+}

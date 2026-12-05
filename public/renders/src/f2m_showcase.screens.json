@@ -1,0 +1,119 @@
+{
+  "render_size": [
+    2400,
+    1500
+  ],
+  "devices": {
+    "mbp14": {
+      "render_size": [
+        2400,
+        1500
+      ],
+      "corners_px": {
+        "top_left": [
+          340.08,
+          287.85
+        ],
+        "top_right": [
+          1260.27,
+          296.68
+        ],
+        "bottom_right": [
+          1247.79,
+          898.2
+        ],
+        "bottom_left": [
+          317.52,
+          882.59
+        ]
+      },
+      "bbox_px": {
+        "x": 317.52,
+        "y": 287.85,
+        "w": 942.75,
+        "h": 610.35
+      },
+      "quad_is_rect": false,
+      "overlay_hint": "matrix3d",
+      "screen_px": [
+        3024,
+        1964
+      ],
+      "mesh": "tfTbkkzhxqpKRgC"
+    },
+    "ipadpro13": {
+      "render_size": [
+        2400,
+        1500
+      ],
+      "corners_px": {
+        "top_left": [
+          1421.8,
+          314.77
+        ],
+        "top_right": [
+          2214.82,
+          377.02
+        ],
+        "bottom_right": [
+          2220.75,
+          985.19
+        ],
+        "bottom_left": [
+          1459.25,
+          884.34
+        ]
+      },
+      "bbox_px": {
+        "x": 1421.8,
+        "y": 314.77,
+        "w": 798.95,
+        "h": 670.42
+      },
+      "quad_is_rect": false,
+      "overlay_hint": "matrix3d",
+      "screen_px": [
+        2752,
+        2064
+      ],
+      "mesh": "AuxUZFpIdyYVcpo"
+    },
+    "iphone17pm": {
+      "render_size": [
+        2400,
+        1500
+      ],
+      "corners_px": {
+        "top_left": [
+          1256.7,
+          663.63
+        ],
+        "top_right": [
+          1534.17,
+          669.45
+        ],
+        "bottom_right": [
+          1524.33,
+          1223.23
+        ],
+        "bottom_left": [
+          1256.56,
+          1214.96
+        ]
+      },
+      "bbox_px": {
+        "x": 1256.56,
+        "y": 663.63,
+        "w": 277.61,
+        "h": 559.6
+      },
+      "quad_is_rect": false,
+      "overlay_hint": "matrix3d",
+      "screen_px": [
+        1320,
+        2868
+      ],
+      "mesh": "HkNSnYzBPABcqwM.001"
+    }
+  }
+}
