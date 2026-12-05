@@ -7,7 +7,7 @@ import { StepsPlate } from "./components/Pill";
 import { railChapters } from "./components/rail/chapters";
 import { type DemoKey } from "./components/DemoDevice";
 import { SHOW_HOME_MODULES } from "./features";
-import { Numbers } from "./components/sections/deck/Numbers";
+import { ModuleCards } from "./components/sections/ModuleCards";
 import { LeadCta } from "./components/sections/LeadCta";
 import { Footer } from "./components/sections/Footer";
 
@@ -17,9 +17,16 @@ export const metadata = {
 
 /** Главная: один экран — одна мысль.
  *
- *  Кадр с заголовком → «что это» одним предложением → главы трёх модулей,
- *  по экрану на каждую → четыре цифры → заявка → подвал. На каждом экране
- *  одно утверждение и один якорь.
+ *  Кадр с заголовком → «что это» одним предложением → как это работает
+ *  (тёмная плита) → три модуля с цифрой у каждого (светлые карточки) →
+ *  заявка (тёмная плита) → подвал. На каждом экране одно утверждение и
+ *  один якорь.
+ *
+ *  Пока интерфейсы скрыты (features.ts), модули идут карточками без демо;
+ *  с демо — прежними главами, по экрану на модуль. Отдельной лаймовой плиты
+ *  «Результаты» нет: три цветные плиты подряд читались стеной, а цифра
+ *  понятнее рядом с модулем, который её дал (владелец, 5.12.2026). Пункт
+ *  меню «Модули» ведёт сюда, в #modules.
  *
  *  CDP владелец убрал с сайта (5.12.2026): модулей три.
  *
@@ -75,6 +82,13 @@ const ENGINE_ROW: Record<"ru" | "en", { demo: DemoKey; alt: string; result: { va
   },
 };
 
+/** Результат вкусовых аудиторий: в реестре модулей его нет, цифра — владельца
+ *  (5.12.2026), прежде стояла в плите «Результаты». */
+const AUDIENCES_RESULT = {
+  ru: { value: "на 20–30%", caption: "выше конверсия в возврат с целевой рассылкой", status: "" },
+  en: { value: "20–30%", caption: "higher return rate with targeted mailings", status: "" },
+} as const;
+
 /** Подписи главной на языке версии. */
 const TEXT = {
   ru: {
@@ -96,16 +110,23 @@ const TEXT = {
 const lang = SITE_LANG;
 const t = TEXT[lang];
 
+const chapters = railChapters(lang, PHRASES[lang]).map((c) =>
+  c.slug === "engine" ? { ...c, ...ENGINE_ROW[lang] } : c.slug === "audiences" ? { ...c, result: AUDIENCES_RESULT[lang] } : c,
+);
+
 export default function Home() {
   return (
     <main id="content" className="w-full [overflow-x:clip]">
       <Hero current="/" lang={lang} />
       <Statement lang={lang} />
-      <StepsPlate label={t.how} title={PLATFORM[lang].title} line={PLATFORM[lang].line} steps={PLATFORM[lang].steps} />
-      {SHOW_HOME_MODULES && (
-        <ProductRail chapters={railChapters(lang, PHRASES[lang]).map((c) => (c.slug === "engine" ? { ...c, ...ENGINE_ROW[lang] } : c))} label={t.label} title={t.title} line={t.line} cta={t.cta} />
+      <StepsPlate id="how" label={t.how} title={PLATFORM[lang].title} line={PLATFORM[lang].line} steps={PLATFORM[lang].steps} />
+      {SHOW_HOME_MODULES ? (
+        <div id="modules" className="scroll-mt-16">
+          <ProductRail chapters={chapters} label={t.label} title={t.title} line={t.line} cta={t.cta} />
+        </div>
+      ) : (
+        <ModuleCards id="modules" chapters={chapters} label={t.label} title={t.title} line={t.line} cta={t.cta} />
       )}
-      <Numbers lang={lang} />
       <LeadCta lang={lang} />
       <Footer lang={lang} />
     </main>

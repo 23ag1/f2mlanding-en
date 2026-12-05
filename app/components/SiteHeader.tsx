@@ -8,13 +8,11 @@ import { ALT_LANG, SHOW_LANG_SWITCH, SITE_LANG, altUrl } from "../site";
  *  кнопка, как у референса Ridgeline. */
 const NAV = {
   ru: [
-    { href: "/products/", label: "Модули" },
-    { href: "/#numbers", label: "Результаты" },
+    { href: "/#modules", label: "Модули" },
     { href: "/products/#faq", label: "Вопросы" },
   ],
   en: [
-    { href: "/products/", label: "Modules" },
-    { href: "/#numbers", label: "Results" },
+    { href: "/#modules", label: "Modules" },
     { href: "/products/#faq", label: "FAQ" },
   ],
 } as const;

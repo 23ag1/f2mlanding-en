@@ -67,7 +67,7 @@ export function Hero({
             <p className="text-body m-0 max-w-[46ch] text-surf/80">{c.lede}</p>
             <div className="flex flex-wrap gap-4">
               <PillLink href="/products/#lead">{c.primary}</PillLink>
-              <PillLink href="/products/" tone="ghost-light">
+              <PillLink href="#how" tone="ghost-light">
                 {c.secondary}
               </PillLink>
             </div>

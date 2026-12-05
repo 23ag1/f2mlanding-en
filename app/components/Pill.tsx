@@ -54,18 +54,20 @@ export function PillLink({
 /** Шаги «как это работает» на тёмной плите: крупная тонкая лаймовая цифра,
  *  название, фраза. Нумерация 1, 2, 3 — без ведущего нуля. */
 export function StepsPlate({
+  id,
   label,
   title,
   line,
   steps,
 }: {
+  id?: string;
   label: string;
   title: string;
   line?: string;
   steps: readonly { title: string; text: string }[];
 }) {
   return (
-    <section className="w-full bg-paper py-8 lg:py-12">
+    <section id={id} className="w-full scroll-mt-16 bg-paper py-8 lg:py-12">
       <div className="container-shell">
         <div className="flex flex-col gap-12 rounded-4xl bg-night px-6 py-12 md:px-12 lg:gap-16 lg:p-16">
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
