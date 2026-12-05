@@ -133,43 +133,6 @@ const RU: Record<string, ProductStory> = {
     },
   },
 
-  cdp: {
-    phrase: "Кастомно интегрируемся с вашей CRM или CDP либо предлагаем собственную версию с настройкой программы лояльности.",
-    steps: [
-      {
-        title: "Идём в вашу систему",
-        text: "Подключаемся к CRM или CDP, в которой уже лежат данные о гостях и история покупок.",
-      },
-      {
-        title: "Или ставим свою",
-        text: "Своей системы нет — разворачиваем нашу: единый профиль гостя, события и сегменты.",
-      },
-      {
-        title: "Настраиваем лояльность",
-        text: "Уровни, бонусы, сертификаты и сценарии коммуникаций под ваше заведение.",
-      },
-    ],
-    gains: [
-      "Менять учётную систему и CRM не нужно.",
-      "Все модули работают на одном профиле гостя.",
-      "Программа лояльности настраивается под заведение.",
-    ],
-    features: {
-      lead: "Что входит",
-      accent: "в платформу",
-      visible: 4,
-      items: [
-        { title: "Единый профиль клиента", text: "Сводит данные из разных источников в одну карточку." },
-        { title: "Сегментация аудитории", text: "Группы клиентов по общим признакам и поведению." },
-        { title: "Менеджер кампаний", text: "Триггерные омниканальные сценарии коммуникаций." },
-        { title: "Программа лояльности", text: "Уровни, бонусы, сертификаты и депозиты вместо разрозненных скидок." },
-        { title: "Персонализация", text: "Адаптирует сайт и приложение под конкретный сегмент." },
-        { title: "Шаблонизатор сообщений", text: "Редактор шаблонов SMS, email и push." },
-        { title: "Пиксель", text: "Отслеживает действия клиентов на сайте и фиксирует события." },
-        { title: "Аналитика", text: "Показатели работы модулей и отчёты по кампаниям." },
-      ],
-    },
-  },
 };
 
 const EN: Record<string, ProductStory> = {
@@ -239,34 +202,6 @@ const EN: Record<string, ProductStory> = {
         { title: "94% match", text: "Likes prawns, orders soups often, asian cuisine." },
         { title: "75% match", text: "Likes spicy, orders seafood, often takes starters." },
         { title: "5% match", text: "Likes sweets, orders meat, excludes fish — left out of the mailing." },
-      ],
-    },
-  },
-  cdp: {
-    phrase: "We integrate with your CRM or CDP, or we bring our own version with the loyalty programme set up.",
-    steps: [
-      { title: "Into your system", text: "We connect to the CRM or CDP that already holds guest data and purchase history." },
-      { title: "Or we bring ours", text: "No system of your own — we roll out ours: one guest profile, events and segments." },
-      { title: "Loyalty setup", text: "Tiers, bonuses, certificates and communication scenarios for your venue." },
-    ],
-    gains: [
-      "No need to replace your POS or your CRM.",
-      "Every module runs on the same guest profile.",
-      "The loyalty programme is tuned to the venue.",
-    ],
-    features: {
-      lead: "What the platform",
-      accent: "includes",
-      visible: 4,
-      items: [
-        { title: "Single customer profile", text: "Merges data from different sources into one card." },
-        { title: "Audience segmentation", text: "Customer groups by shared attributes and behaviour." },
-        { title: "Campaign manager", text: "Triggered omnichannel communication scenarios." },
-        { title: "Loyalty programme", text: "Tiers, bonuses, certificates and deposits instead of scattered discounts." },
-        { title: "Personalisation", text: "Adapts the site and the app to a particular segment." },
-        { title: "Message templates", text: "Editor for SMS, email and push templates." },
-        { title: "Pixel", text: "Tracks customer actions on the site and records events." },
-        { title: "Analytics", text: "Module performance and campaign reports." },
       ],
     },
   },

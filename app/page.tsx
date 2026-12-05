@@ -16,12 +16,11 @@ export const metadata = {
 
 /** Главная: один экран — одна мысль.
  *
- *  Кадр с заголовком → «что это» одним предложением → главы модулей и CDP,
+ *  Кадр с заголовком → «что это» одним предложением → главы трёх модулей,
  *  по экрану на каждую → четыре цифры → заявка → подвал. На каждом экране
  *  одно утверждение и один якорь.
  *
- *  Перечень один: три модуля плюс CDP идут подряд главами, отдельного блока
- *  «и ещё CDP» после них нет — иначе об одном и том же рассказано дважды.
+ *  CDP владелец убрал с сайта (5.12.2026): модулей три.
  *
  *  Прежняя главная была вдвое длиннее и втрое плотнее: таблица обмена с
  *  профилем, таблица «что меняет каждый модуль», раздел про данные и
@@ -36,20 +35,18 @@ export const metadata = {
  *  своя — та, которой модуль объясняют с нуля. */
 const PHRASES: Record<"ru" | "en", Record<string, string>> = {
   ru: {
-      engine:
+    engine:
       "Постоянный мониторинг эффекта рекомендаций в выручке и возможность настраивать рекомендательную модель в зависимости от ваших запросов (предложить гипотезу).",
-  waiter:
-    "Подсказки персоналу в мобильном официанте с\u00a0акцентом на WOW-сервис и наполняемость чека.",
-  audiences: "Рассылка уходит только тем, кому это блюдо подойдёт.",
-  cdp: "Кастомно интегрируемся с вашей CRM или CDP либо предлагаем собственную версию с настройкой программы лояльности.",
+    waiter:
+      "Подсказки персоналу в мобильном официанте с\u00a0акцентом на WOW-сервис и наполняемость чека.",
+    audiences: "Персональная рассылка с целевыми предложениями, повышающими конверсию в возврат.",
   },
   en: {
     engine:
       "Continuous monitoring of the recommendations\u2019 effect on revenue and the ability to tune the recommendation model to your requests (propose a hypothesis).",
     waiter:
       "Staff hints in the mobile waiter, focused on WOW service and a fuller order check.",
-    audiences: "The mailing goes only to the guests the dish suits.",
-    cdp: "We integrate with your CRM or CDP, or bring our own version with the loyalty programme set up.",
+    audiences: "Personal mailings with targeted offers that raise the share of guests who come back.",
   },
 };
 
@@ -82,14 +79,14 @@ const TEXT = {
   ru: {
     how: "Как это работает",
     label: "Модули",
-    title: "Три модуля и CDP под ними",
+    title: "Три модуля на одном профиле гостя",
     line: "Модули подключаются по отдельности: начните с одного, остальные встанут на тот же профиль гостя.",
     cta: "Подробнее о модуле",
   },
   en: {
     how: "How it works",
     label: "Modules",
-    title: "Three modules and the CDP under them",
+    title: "Three modules on one guest profile",
     line: "Modules connect one at a time: start with one, and the rest will sit on the same guest profile.",
     cta: "More about the module",
   },

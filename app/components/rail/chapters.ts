@@ -12,7 +12,6 @@ const DEMO: Record<string, DemoKey> = {
   engine: "m2-ideal",
   waiter: "waiter",
   audiences: "m2-cvp",
-  cdp: "m2-guests",
 };
 
 /** Теги главы — слова из описаний самих модулей: где работает и что даёт. */
@@ -21,13 +20,11 @@ const TAGS: Record<Lang, Record<string, readonly string[]>> = {
     engine: ["Приложение", "Сайт", "Электронное меню"],
     waiter: ["Подсказки персоналу", "WOW-сервис", "Наполняемость заказа"],
     audiences: ["Вкусовой профиль", "Сегменты", "Рассылки"],
-    cdp: ["Ваша CRM или CDP", "Своя версия", "Лояльность"],
   },
   en: {
     engine: ["App", "Website", "Digital menu"],
     waiter: ["Staff hints", "WOW service", "Fuller orders"],
     audiences: ["Taste profile", "Segments", "Mailings"],
-    cdp: ["Your CRM or CDP", "Our own version", "Loyalty"],
   },
 };
 
@@ -47,8 +44,6 @@ const ALT: Record<Lang, Record<string, string>> = {
       "The waiter app on a phone: each guest at the table has their own hints, and the waiter adds a suggested dish to the order with one tap",
     audiences:
       "The Food2Mood panel on a laptop: picking an audience by dishes — desserts and pasta are ticked, the system finds the matching guests",
-    cdp:
-      "The Food2Mood panel on a laptop: a guest base with taste profiles — segments by purchase mix, guests filtered by the tag “likes spicy”",
   },
   ru: {
   engine:
@@ -57,8 +52,6 @@ const ALT: Record<Lang, Record<string, string>> = {
     "Приложение официанта на телефоне: у каждого гостя за столом свои подсказки, официант добавляет предложенное блюдо в заказ одним касанием",
   audiences:
     "Панель Food2Mood на ноутбуке: подбор аудитории по блюдам — отмечены десерты и паста, система находит подходящих гостей",
-  cdp:
-    "Панель Food2Mood на ноутбуке: база гостей с вкусовыми профилями — сегменты по составу покупок, отбор гостей по метке «любит острое»",
   },
 };
 

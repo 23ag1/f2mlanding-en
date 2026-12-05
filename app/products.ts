@@ -114,22 +114,6 @@ const RU: Product[] = [
       narrow: { src: "/screens/audiences-m.webp", width: 390, height: 509 },
     },
   },
-  {
-    slug: "cdp",
-    href: "/products/cdp/",
-    short: "CDP",
-    title: "Инструменты CDP",
-    line: "Интеграция с вашей CRM или CDP — либо наша версия платформы с настройкой программы лояльности.",
-    photo: "панель маркетолога с сегментами — снимок ставится сюда",
-    shot: {
-      src: "/screens/cdp.webp",
-      width: 900,
-      height: 550,
-      alt: "Панель управления на ноутбуке: отклик на рекомендации — сколько показали, сколько приняли в заказ",
-      caption: "Аналитика: путь рекомендации от гостя до выручки",
-      narrow: { src: "/screens/cdp-m.webp", width: 390, height: 509 },
-    },
-  },
 ];
 
 const EN: Product[] = [
@@ -197,22 +181,6 @@ const EN: Product[] = [
       alt: "The control panel on a laptop: an audience assembled from two menu categories and the matching guests with reasons",
       caption: "An audience for desserts: seven guests, a reason each",
       narrow: { src: "/screens/audiences-m.webp", width: 390, height: 509 },
-    },
-  },
-  {
-    slug: "cdp",
-    href: "/products/cdp/",
-    short: "CDP",
-    title: "CDP tools",
-    line: "Integration with your CRM or CDP — or our own platform with the loyalty programme set up.",
-    photo: "the marketer panel with segments — photo goes here",
-    shot: {
-      src: "/screens/cdp.webp",
-      width: 900,
-      height: 550,
-      alt: "The control panel on a laptop: recommendation analytics — the path from guest to revenue, response and priority dishes",
-      caption: "Analytics: recommendations shown and recommendations accepted",
-      narrow: { src: "/screens/cdp-m.webp", width: 390, height: 509 },
     },
   },
 ];

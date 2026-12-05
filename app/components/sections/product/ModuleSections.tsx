@@ -60,13 +60,6 @@ const DEMO: Record<string, { demo: DemoKey; label: Record<Lang, string> }> = {
       en: "The Food2Mood panel on a laptop: picking an audience by dishes and the list of matching guests",
     },
   },
-  cdp: {
-    demo: "m2-guests",
-    label: {
-      ru: "Панель Food2Mood на ноутбуке: база гостей с вкусовыми профилями, сегменты и отбор по метке",
-      en: "The Food2Mood panel on a laptop: a guest base with taste profiles, segments and filtering by tag",
-    },
-  },
   waiter: {
     demo: "waiter",
     label: {
@@ -81,7 +74,6 @@ const SCENE: Record<string, string> = {
   engine: "engine-cafe",
   waiter: "waiter-hand",
   audiences: "audiences-table",
-  cdp: "cdp-desk",
 };
 
 export function ModuleHero({ product, story, lang = "ru" }: { product: Product; story: ProductStory; lang?: Lang }) {
@@ -173,8 +165,8 @@ export function ModuleGains({ slug, story, lang = "ru" }: { slug: string; story:
   );
 }
 
-/** Возможности — карточками на светлом поле. У CDP восемь модулей: четыре на
- *  виду, остальные под раскрытием, в той же сетке. */
+/** Возможности — карточками на светлом поле. Если пунктов больше, чем
+ *  `visible`, остальные — под раскрытием, в той же сетке. */
 export function ModuleFeatures({ story, lang = "ru" }: { story: ProductStory; lang?: Lang }) {
   const f = story.features;
   if (!f) return null;
@@ -251,7 +243,7 @@ export function ModuleOthers({ slug, lang = "ru" }: { slug: string; lang?: Lang 
           <SectionLabel>{w.others}</SectionLabel>
           <h2 className="text-h2 m-0 max-w-[18ch] text-ink">{w.othersLead}</h2>
         </div>
-        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
           {all.map((p, i) =>
             p.slug === slug ? null : (
               <li key={p.slug} className="flex">

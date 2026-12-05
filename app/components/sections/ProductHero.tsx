@@ -14,14 +14,14 @@ import { DICT, type Lang } from "../../i18n";
 const TEXT = {
   ru: {
     label: "Модули",
-    line: "Три модуля на одном профиле гостя — в меню, в зале и в рассылке — и CDP под ними.",
+    line: "Три модуля на одном профиле гостя — в меню, в зале и в рассылке.",
     open: "Открыть модуль",
     laptop: "Панель Food2Mood на ноутбуке: вклад рекомендаций в оборот, гости и идеальный заказ по часам",
     phone: "Приложение официанта на телефоне: у каждого гостя свои подсказки, блюдо добавляется в заказ одним касанием",
   },
   en: {
     label: "Modules",
-    line: "Three modules on one guest profile — in the menu, on the floor, in campaigns — and the CDP under them.",
+    line: "Three modules on one guest profile — in the menu, on the floor and in campaigns.",
     open: "Open the module",
     laptop: "The Food2Mood panel on a laptop: recommendation share of revenue, guests and the ideal order by hour",
     phone: "The waiter app on a phone: hints for each guest, a dish goes into the order with one tap",
@@ -64,7 +64,7 @@ export function ProductHero({
           </div>
         </div>
 
-        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
+        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 xl:grid-cols-3">
           {PRODUCTS[lang].map((p, i) => {
             const dark = i === 0;
             return (

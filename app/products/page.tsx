@@ -12,13 +12,13 @@ const META = {
   ru: {
     title: "Модули",
     description:
-      "Три модуля на одном вкусовом профиле гостя — движок рекомендаций, мобильный официант, вкусовые аудитории — и CDP: интеграция с вашей CRM или наша платформа.",
+      "Три модуля на одном вкусовом профиле гостя — движок рекомендаций, мобильный официант, вкусовые аудитории.",
     how: "Как это работает",
   },
   en: {
     title: "Modules",
     description:
-      "Three modules on one guest taste profile — a recommendation engine, a mobile waiter, taste audiences — and the CDP: integration with your CRM or our own platform.",
+      "Three modules on one guest taste profile — a recommendation engine, a mobile waiter, taste audiences.",
     how: "How it works",
   },
 } as const;
@@ -33,7 +33,7 @@ export const metadata = {
 
 /** Витрина: один экран — одна мысль.
  *
- *  Первый экран → четыре главы (три модуля и CDP) → результаты → данные и
+ *  Первый экран → три модуля → результаты → данные и
  *  реестры → заявка → вопросы → подвал.
  *
  *  Перечень на странице ровно один. Раньше их было два: на первом экране

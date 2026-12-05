@@ -8,7 +8,7 @@ import { SectionLabel } from "../Pill";
 const ITEMS = {
   ru: [
     { q: "Что такое Food2Mood?", a: "Система, которая подсказывает гостю, что заказать, — по тому, что он уже любил." },
-    { q: "Из каких модулей состоит платформа?", a: "Из трёх: движок в меню, помощник официанта и вкусовые аудитории. Под ними CDP — ваша CRM или наша. Модули подключаются по отдельности." },
+    { q: "Из каких модулей состоит платформа?", a: "Из трёх: движок в меню, помощник официанта и вкусовые аудитории. Модули подключаются по отдельности." },
     { q: "Как движок подключается к нашему приложению?", a: "По API: принимает идентификатор гостя и возвращает меню, собранное под него. Отдельный интерфейс не нужен." },
     { q: "Нужно ли менять учётную систему ресторана?", a: "Нет. Движок работает поверх текущей: берёт меню и заказы, возвращает выдачу в ваше приложение." },
     { q: "Чем аудитории отличаются от обычных рассылок?", a: "Рассылка уходит только тем, кому предложение подходит, — остальные в неё не попадают." },
@@ -16,7 +16,7 @@ const ITEMS = {
   ],
   en: [
     { q: "What is Food2Mood?", a: "A system that tells the guest what to order — from what they already liked." },
-    { q: "What modules make up the platform?", a: "Three: the engine in the menu, the waiter assistant and taste audiences. Under them the CDP — yours or ours. Modules connect separately." },
+    { q: "What modules make up the platform?", a: "Three: the engine in the menu, the waiter assistant and taste audiences. Modules connect separately." },
     { q: "How does the engine connect to our app?", a: "Over API: it takes a guest id and returns a menu built for them. No separate interface to build." },
     { q: "Do we have to replace the restaurant POS?", a: "No. The engine works on top of your current one: it takes the menu and orders, returns the ranking to your app." },
     { q: "How are audiences different from ordinary mailings?", a: "The mailing goes only to guests the offer suits — the rest are left out." },
