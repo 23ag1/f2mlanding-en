@@ -6,6 +6,7 @@ import { PLATFORM } from "./product-content";
 import { StepsPlate } from "./components/Pill";
 import { railChapters } from "./components/rail/chapters";
 import { type DemoKey } from "./components/DemoDevice";
+import { SHOW_HOME_MODULES } from "./features";
 import { Numbers } from "./components/sections/deck/Numbers";
 import { LeadCta } from "./components/sections/LeadCta";
 import { Footer } from "./components/sections/Footer";
@@ -101,7 +102,9 @@ export default function Home() {
       <Hero current="/" lang={lang} />
       <Statement lang={lang} />
       <StepsPlate label={t.how} title={PLATFORM[lang].title} line={PLATFORM[lang].line} steps={PLATFORM[lang].steps} />
-      <ProductRail chapters={railChapters(lang, PHRASES[lang]).map((c) => (c.slug === "engine" ? { ...c, ...ENGINE_ROW[lang] } : c))} label={t.label} title={t.title} line={t.line} cta={t.cta} />
+      {SHOW_HOME_MODULES && (
+        <ProductRail chapters={railChapters(lang, PHRASES[lang]).map((c) => (c.slug === "engine" ? { ...c, ...ENGINE_ROW[lang] } : c))} label={t.label} title={t.title} line={t.line} cta={t.cta} />
+      )}
       <Numbers lang={lang} />
       <LeadCta lang={lang} />
       <Footer lang={lang} />

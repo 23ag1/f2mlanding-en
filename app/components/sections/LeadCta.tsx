@@ -6,13 +6,13 @@ import { type Lang } from "../../i18n";
  *  начать?» в вопросах). Без фото и свечения. */
 const TEXT = {
   ru: {
-    lead: ["Покажем на", "вашем меню"],
+    lead: ["Покажем на", "вашем бизнесе"],
     line: "Пришлём разбор: что изменится в чеке и за какой срок.",
     steps: ["Обсудим задачи заведения", "Выберем модуль и условия пилота", "Измерим эффект A/B-тестом"],
     cta: "Оставить заявку",
   },
   en: {
-    lead: ["We will show it", "on your menu"],
+    lead: ["We will show it", "on your business"],
     line: "We will send a breakdown: what changes in the check and how soon.",
     steps: ["Discuss your venue", "Pick a module and pilot terms", "Measure the effect with an A/B test"],
     cta: "Send a request",

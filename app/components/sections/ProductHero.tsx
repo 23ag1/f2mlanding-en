@@ -4,6 +4,7 @@ import { SiteHeader } from "../SiteHeader";
 import { DemoDevice } from "../DemoDevice";
 import { PillLink, SectionLabel } from "../Pill";
 import { PRODUCTS } from "../../products";
+import { SHOW_INTERFACES } from "../../features";
 import { storyFor } from "../../product-content";
 import { DICT, type Lang } from "../../i18n";
 
@@ -55,6 +56,7 @@ export function ProductHero({
           </div>
         </div>
 
+        {SHOW_INTERFACES && (
         <div className="relative flex justify-center overflow-hidden rounded-4xl bg-paper-sunk px-4 pt-12 md:px-12 lg:pt-16">
           <div className="relative w-full max-w-[1040px] pb-8 lg:pb-12">
             <DemoDevice demo="m2-analytics" label={c.laptop} className="w-[86%]" />
@@ -63,6 +65,7 @@ export function ProductHero({
             </div>
           </div>
         </div>
+        )}
 
         <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 xl:grid-cols-3">
           {PRODUCTS[lang].map((p, i) => {

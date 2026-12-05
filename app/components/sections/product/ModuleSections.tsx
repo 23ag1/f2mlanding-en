@@ -6,6 +6,7 @@ import { SiteHeader } from "../../SiteHeader";
 import { PRODUCTS, type Product } from "../../../products";
 import { storyFor, type ProductStory } from "../../../product-content";
 import { sceneAlt, sceneFor } from "../../../scenes";
+import { SHOW_INTERFACES } from "../../../features";
 import { type Lang } from "../../../i18n";
 
 /** Экраны страницы модуля. Ритм поверхностей один на все четыре страницы:
@@ -108,7 +109,7 @@ export function ModuleHero({ product, story, lang = "ru" }: { product: Product; 
           </div>
         </div>
 
-        {demo && (
+        {SHOW_INTERFACES && demo && (
           <div
             className={`relative flex justify-center overflow-hidden rounded-4xl bg-paper-sunk ${
               phone ? "px-8 pt-12 lg:pt-16" : "px-4 py-12 md:px-12 lg:py-16"
@@ -130,9 +131,30 @@ export function ModuleHero({ product, story, lang = "ru" }: { product: Product; 
  *  обстановке справа: устройство на столе кафе, а не в пустоте. */
 export function ModuleGains({ slug, story, lang = "ru" }: { slug: string; story: ProductStory; lang?: Lang }) {
   const w = WORDS[lang];
-  const scene = sceneFor(SCENE[slug]);
+  const scene = SHOW_INTERFACES ? sceneFor(SCENE[slug]) : undefined;
   const set = (src: string) =>
     `${src.replace(/\.webp$/, "-800.webp")} 800w, ${src} 1200w, ${src.replace(/\.webp$/, "-2400.webp")} 2400w`;
+  /* Интерфейсы скрыты — кадра нет, и три утверждения встают в ряд, а не в
+     узкую колонку рядом с пустым местом. */
+  if (!scene)
+    return (
+      <section className="w-full bg-paper py-12 lg:py-16">
+        <div className="container-shell flex flex-col gap-8 lg:gap-12">
+          <SectionLabel>{w.gains}</SectionLabel>
+          <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3 md:gap-0">
+            {story.gains.map((g, i) => (
+              <li
+                key={g}
+                className={`flex flex-col gap-4 border-t border-rule pt-6 md:pr-8 ${i ? "md:border-l md:pl-8" : ""} md:border-t-0 md:pt-0`}
+              >
+                <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-lime" />
+                <span className="text-body font-medium text-ink lg:text-h3">{g}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
   return (
     <section className="w-full bg-paper py-12 lg:py-16">
       <div className="container-shell grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">

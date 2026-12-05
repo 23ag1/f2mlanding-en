@@ -1,31 +1,35 @@
 import { type Lang } from "../../../i18n";
 
-/** Результаты — одна лаймовая плита: заголовок слева, четыре цифры сеткой
- *  2×2 справа, как карточки показателей у Ridgeline. Тонкая крупная цифра, подпись, статус пилюлей:
- *  измеренное залито тёмным, прогноз пилота — обводкой. */
+/** Результаты — одна лаймовая плита: заголовок слева, три цифры столбиком
+ *  справа. Тонкая крупная цифра и подпись под ней.
+ *
+ *  Цифры заданы владельцем 5.12.2026: выручка в рублях вместо прежних
+ *  +10,6%, +5% допродаж и рост конверсии в возврат от целевой рассылки;
+ *  прогнозы пилотов (+10% и +2%) убраны. Пилюль «измерено / прогноз» нет:
+ *  про 20–30% неизвестно, измерено ли это, а метить наугад нельзя. */
 const TEXT = {
   ru: {
     label: "Результаты",
-    lead: "Что уже измерено и что в работе",
-    measured: "измерено",
-    forecast: "прогноз пилота",
+    lead: "Что дают модули",
     items: [
-      { value: "+10,6%", text: "к среднему чеку в ресторане", measured: true },
-      { value: "+5%", text: "к выручке допродажами в сети ресторанов", measured: true },
-      { value: "+10%", text: "к конверсии в сервисе готовой еды", measured: false },
-      { value: "+2%", text: "к обороту в сети ритейла", measured: false },
+      {
+        value: "более 2 млн ₽",
+        text: "в месяц дополнительной выручки через систему рекомендаций в приложении ресторанной сети",
+      },
+      { value: "+5%", text: "к выручке допродажами в сети ресторанов" },
+      { value: "на 20–30%", text: "выше конверсия в возврат с целевой рассылкой" },
     ],
   },
   en: {
     label: "Results",
-    lead: "What is measured and what is in progress",
-    measured: "measured",
-    forecast: "pilot forecast",
+    lead: "What the modules deliver",
     items: [
-      { value: "+10.6%", text: "average check at a restaurant", measured: true },
-      { value: "+5%", text: "upsell revenue at a restaurant chain", measured: true },
-      { value: "+10%", text: "conversion at a ready-meal service", measured: false },
-      { value: "+2%", text: "turnover at a retail chain", measured: false },
+      {
+        value: "over 2M ₽",
+        text: "a month in extra revenue through the recommendation system in a restaurant chain’s app",
+      },
+      { value: "+5%", text: "upsell revenue at a restaurant chain" },
+      { value: "20–30%", text: "higher return rate with targeted mailings" },
     ],
   },
 } as const;
@@ -43,18 +47,11 @@ export function Numbers({ lang = "ru" }: { lang?: Lang }) {
             </span>
             <h2 className="text-h2 m-0 max-w-[14ch] text-ink">{c.lead}</h2>
           </div>
-          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-12 p-0 sm:grid-cols-2">
-            {c.items.map((it) => (
-              <li key={it.value} className="flex flex-col gap-4 border-t border-ink/20 pt-6">
+          <ul className="m-0 flex list-none flex-col p-0">
+            {c.items.map((it, i) => (
+              <li key={it.value} className={`flex flex-col gap-2 py-6 ${i ? "border-t border-ink/20" : "pt-0"} last:pb-0`}>
                 <span className="text-figure tabular-nums text-ink">{it.value}</span>
-                <span className="text-body max-w-[24ch] text-ink">{it.text}</span>
-                <span
-                  className={`text-label inline-flex h-8 w-fit items-center rounded-full px-4 ${
-                    it.measured ? "bg-ink text-surf" : "border border-ink/30 text-ink"
-                  }`}
-                >
-                  {it.measured ? c.measured : c.forecast}
-                </span>
+                <span className="text-body max-w-[40ch] text-ink">{it.text}</span>
               </li>
             ))}
           </ul>
